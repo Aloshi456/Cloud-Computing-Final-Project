@@ -1,0 +1,122 @@
+{
+ "data": "SYNTHETIC cases from chip.synth; these numbers do not describe real failures",
+ "encoder": "BAAI/bge-base-en-v1.5",
+ "cases": {
+  "indexed_older": 510,
+  "test": 90,
+  "test_fixed": 86,
+  "test_escalated": 4
+ },
+ "queries": {
+  "all_states": 104,
+  "first_attempt": 86
+ },
+ "ranking": {
+  "frequency": {
+   "first_attempt": {
+    "top1": 0.4651,
+    "top3": 0.9535,
+    "n": 86
+   },
+   "all_states": {
+    "top1": 0.5288,
+    "top3": 0.9615,
+    "n": 104
+   }
+  },
+  "raw_encoder": {
+   "first_attempt": {
+    "top1": 0.314,
+    "top3": 0.6512,
+    "n": 86
+   },
+   "all_states": {
+    "top1": 0.3173,
+    "top3": 0.6442,
+    "n": 104
+   }
+  },
+  "clm": {
+   "first_attempt": {
+    "top1": 0.6744,
+    "top3": 0.8721,
+    "n": 86
+   },
+   "all_states": {
+    "top1": 0.6923,
+    "top3": 0.8942,
+    "n": 104
+   }
+  },
+  "clm_calibrated": {
+   "first_attempt": {
+    "top1": 0.6744,
+    "top3": 0.9186,
+    "n": 86
+   },
+   "all_states": {
+    "top1": 0.7115,
+    "top3": 0.9327,
+    "n": 104
+   }
+  }
+ },
+ "technician": {
+  "first_attempt_fixed": 0.8372,
+  "n": 86,
+  "note": "share of fixed test cases where the technician's first action was the fix"
+ },
+ "p_success_reliability": {
+  "bins": [
+   {
+    "bin": "0.0-0.2",
+    "n": 162,
+    "mean_p_success": 0.052,
+    "observed": 0.074
+   },
+   {
+    "bin": "0.2-0.4",
+    "n": 32,
+    "mean_p_success": 0.292,
+    "observed": 0.094
+   },
+   {
+    "bin": "0.4-0.6",
+    "n": 42,
+    "mean_p_success": 0.516,
+    "observed": 0.524
+   },
+   {
+    "bin": "0.6-0.8",
+    "n": 76,
+    "mean_p_success": 0.651,
+    "observed": 0.789
+   }
+  ],
+  "ece": 0.0664,
+  "n": 312,
+  "scope": "top-3 actions of clm_calibrated, all states"
+ },
+ "confidence_gate": {
+  "thresholds": {
+   "min_top_similarity": 0.706,
+   "min_neighbor_agreement": 0.9
+  },
+  "fast_path_share": 0.3077,
+  "fast_path_top1": 0.875,
+  "low_confidence_top1": 0.6389,
+  "n_high": 32,
+  "n_low": 72,
+  "escalated_cases_flagged_low": "4/4"
+ },
+ "llm_path": {
+  "n": 15,
+  "llm_valid": 15,
+  "llm_top1": 11,
+  "clm_top1": 11,
+  "llm_escalate": 0,
+  "retries": 0,
+  "model": "llama3.2",
+  "note": "llm_top1 counts only outputs that passed validation; invalid outputs fall back to the CLM list"
+ }
+}

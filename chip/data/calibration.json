@@ -1,0 +1,29 @@
+{
+ "weights": [
+  0.5811735066318238,
+  0.07412398495512595,
+  0.39775859487523
+ ],
+ "bias": -0.4333662584747397,
+ "min_top_similarity": 0.706,
+ "min_neighbor_agreement": 0.9,
+ "meta": {
+  "fitted_on": "validation split, retrieval from training cases",
+  "n_pairs": 3323,
+  "n_queries": 108,
+  "features": [
+   "log_clm_prob",
+   "neighbor_success",
+   "log1p_support"
+  ],
+  "gate": {
+   "min_top_similarity": 0.706,
+   "min_neighbor_agreement": 0.9,
+   "val_fast_share": 0.3888888888888889,
+   "val_fast_top1": 0.9047619047619048,
+   "n": 108,
+   "met_target": true,
+   "target_precision": 0.9
+  }
+ }
+}
