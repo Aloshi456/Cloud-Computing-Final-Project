@@ -475,3 +475,6 @@ pass. Measured on one RTX 4090, server-side p50, against a fixed action set:
 So a loop that revisits states answers about 2.8x faster, and a loop that never
 repeats itself pays the encoder either way. A cached vector costs no encoder
 tokens, so `usage.input_tokens` counts only what the encoder actually did.
+#   C l o u d - C o m p u t i n g - F i n a l - P r o j e c t  
+ #   C l o u d - C o m p u t i n g - F i n a l - P r o j e c t  
+ 
