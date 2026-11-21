@@ -25,6 +25,21 @@ From the repo root, in PowerShell:
 `chip demo` and `chip serve` write new cases to the store. Set `CHIP_DATA_DIR` to a copy
 if you want to keep the generated store unchanged.
 
+## Docker
+
+From the repo root (CPU only; the bge encoder is baked into the image, about 2.4 GB):
+
+```bash
+docker build -t chip .
+docker run --rm -p 8710:8710 -v chip-data:/data chip
+curl localhost:8710/health
+```
+
+On first start an empty `/data` volume is seeded from `chip/data`. Pass `-e CHIP_LLM_BASE_URL=...`
+and friends for the LLM handoff. Other commands work the same way, e.g.
+`docker run --rm -v chip-data:/data chip eval`. CI (`.github/workflows/ci.yml`) runs the tests,
+builds the image and smoke-tests `/health` on every push and pull request.
+
 ## Configuration
 
 | Variable | Default | Meaning |
