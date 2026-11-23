@@ -12,7 +12,7 @@ plumbing works. They say nothing about real failures.
 From the repo root, in PowerShell:
 
 ```powershell
-.\.venv\Scripts\python -m pip install --no-deps -e chip      # plus: pip install "mcp>=2" pytest
+.\.venv\Scripts\python -m pip install --no-deps -e chip      # plus: pip install "mcp>=2" pytest httpx
 .\.venv\Scripts\chip synth        # 600 fake cases -> chip\data\case_store.sqlite
 .\.venv\Scripts\chip train        # heads + p_success calibration + gate thresholds
 .\.venv\Scripts\chip eval         # replay evaluation on the newest 15% of cases
@@ -35,7 +35,8 @@ docker run --rm -p 8710:8710 -v chip-data:/data chip
 curl localhost:8710/health
 ```
 
-On first start an empty `/data` volume is seeded from `chip/data`. Pass `-e CHIP_LLM_BASE_URL=...`
+On first start an empty `/data` volume is seeded from `chip/data`. Anywhere but your own machine, also pass
+`-e CHIP_API_KEY=...` and, behind a real hostname, `-e CHIP_ALLOWED_HOSTS=<hostname>`. Pass `-e CHIP_LLM_BASE_URL=...`
 and friends for the LLM handoff. Other commands work the same way, e.g.
 `docker run --rm -v chip-data:/data chip eval`. CI (`.github/workflows/ci.yml`) runs the tests,
 builds the image and smoke-tests `/health` on every push and pull request.
@@ -51,6 +52,8 @@ builds the image and smoke-tests `/health` on every push and pull request.
 | `CHIP_LLM_BASE_URL` | `http://localhost:11434/v1` | Ollama. Databricks: `https://<workspace>/serving-endpoints` |
 | `CHIP_LLM_MODEL` | `gemma3:4b` | Model or serving endpoint name |
 | `CHIP_LLM_API_KEY` | empty | Bearer token, for Databricks |
+| `CHIP_API_KEY` | empty | If set, every route except `/health` (REST and `/mcp/`) needs `Authorization: Bearer <key>`. Empty leaves the API open: localhost only |
+| `CHIP_ALLOWED_HOSTS` | empty | Comma-separated hostnames `/mcp/` accepts besides localhost (DNS-rebinding protection; other hosts get 421) |
 
 Heads are trained against one encoder. Change the encoder and you must run `chip train` again.
 Restart `chip serve` after retraining.
@@ -77,6 +80,6 @@ inline `state` (`platform`, `firmware`, `test_stage`, `failure_code`, `log_text`
 - Ingestion from MTT, Jira, Confluence and MongoDB. The store is filled by the generator.
 - The technician panel. `chip demo` prints what the panel would show.
 - Jira. `escalate` returns a ticket draft from a template and sends nothing.
-- No authentication on the REST API or the MCP HTTP endpoint. Bind to localhost only.
+- Authentication is one shared API key (`CHIP_API_KEY`), not per-user accounts. `chip mcp` (stdio) needs none.
 - The slot is appended to every action name that takes one, so an unrelated low-ranked
   action can read oddly (for example "Reseat fan B2" on a DIMM failure).

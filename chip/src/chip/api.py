@@ -14,8 +14,11 @@
 from __future__ import annotations
 
 import contextlib
+import hmac
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel
 
 from .encoder import EncoderError
@@ -74,9 +77,34 @@ def _guard(fn):
         raise HTTPException(502, str(e)) from e
 
 
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "[::1]")
+OPEN_PATHS = {"/health"}
+
+
+def transport_security(allowed_hosts: list[str]) -> TransportSecuritySettings:
+    """DNS-rebinding protection for /mcp: localhost on any port, plus the configured hostnames.
+
+    Without this the MCP SDK accepts only localhost and answers 421 behind a real hostname.
+    """
+    hosts = [*LOCAL_HOSTS, *allowed_hosts]
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[p for h in hosts for p in (h, f"{h}:*")],
+        allowed_origins=[p for h in hosts for s in ("http", "https") for p in (f"{s}://{h}", f"{s}://{h}:*")],
+    )
+
+
+def _authorized(header: str, key: str) -> bool:
+    scheme, _, token = header.partition(" ")
+    return scheme.lower() == "bearer" and hmac.compare_digest(token.strip().encode(), key.encode())
+
+
 def create_app(rt: Runtime, mcp: bool = True) -> FastAPI:
     server = build_server(rt) if mcp else None
-    mcp_app = server.streamable_http_app(streamable_http_path="/") if server else None
+    mcp_app = server.streamable_http_app(
+        streamable_http_path="/", transport_security=transport_security(rt.settings.allowed_hosts),
+    ) if server else None
+    api_key = rt.settings.api_key
 
     @contextlib.asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -88,6 +116,16 @@ def create_app(rt: Runtime, mcp: bool = True) -> FastAPI:
 
     app = FastAPI(title="CHIP prototype API", version="0.1.0", lifespan=lifespan)
     app.state.runtime = rt
+
+    if api_key:
+        @app.middleware("http")
+        async def require_api_key(request: Request, call_next):
+            # covers the mounted /mcp app too; /health stays open for container health probes
+            if request.url.path not in OPEN_PATHS and not _authorized(
+                    request.headers.get("authorization", ""), api_key):
+                return JSONResponse({"detail": "missing or invalid API key"}, status_code=401,
+                                    headers={"WWW-Authenticate": "Bearer"})
+            return await call_next(request)
 
     @app.get("/health")
     def health():
