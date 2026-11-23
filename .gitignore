@@ -18,3 +18,5 @@ logs/*.log
 examples/t_rex/data/
 examples/t_rex/cache/
 examples/t_rex/artifacts/
+# deploy/deploy.sh: generated API key
+deploy/.chip-api-key
