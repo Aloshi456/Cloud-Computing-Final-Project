@@ -4,7 +4,7 @@
 
 | Resource | Purpose |
 | --- | --- |
-| Container Apps environment + app `chip-app` | `chip serve` on HTTPS, 1 vCPU / 2 GiB, scales 0..1 |
+| Container Apps environment `chip-wp-env` (workload-profiles mode, Consumption profile) + app `chip-app` | `chip serve` on HTTPS, 1 vCPU / 2 GiB, scales 0..1 |
 | Storage account + Azure Files share `chip-data` | mounted at `/data`: case store, head, calibration, embedding cache |
 | Log Analytics workspace | container logs, 30-day retention |
 
@@ -49,6 +49,15 @@ for the LLM handoff. Without an LLM, low-confidence cases show the CLM list mark
   safe only with a single writer. More replicas need a real database.
 - On first start the empty share is seeded from the image's `chip/data`; later deploys keep
   the share, so recorded outcomes survive restarts and image updates.
+
+## Troubleshooting
+
+`ExpressEnvironmentResourceNotSupported: 'Storage' resources are not supported on express
+environments`: the environment was created in Express mode, which Azure now picks when a template
+doesn't set `environmentMode` (API `2026-07-01` or later). The template sets
+`environmentMode: 'WorkloadProfiles'`. An Express environment left over from an earlier attempt
+(`chip-env`) can't be switched in place. It is unused and can be deleted:
+`az containerapp env delete -g chip-rg -n chip-env` (or delete it in the portal).
 
 ## Remove everything
 
