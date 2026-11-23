@@ -57,6 +57,11 @@ def cmd_serve(args) -> None:
     rt = build_runtime()
     _err(f"[chip] {json.dumps(rt.health())}")
     _err(f"[chip] REST http://{args.host}:{args.port}/v1/...   MCP http://{args.host}:{args.port}/mcp/")
+    if rt.settings.api_key:
+        _err("[chip] API key required (Authorization: Bearer ...); /health is open")
+    elif args.host not in ("127.0.0.1", "localhost", "::1"):
+        _err(f"[chip] WARNING: no CHIP_API_KEY set and listening on {args.host}: the API is open to anyone "
+             "who can reach this port")
     uvicorn.run(create_app(rt), host=args.host, port=args.port, log_level="warning")
 
 

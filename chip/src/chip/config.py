@@ -31,6 +31,14 @@ class Settings:
     llm_api_key: str = field(default_factory=lambda: _env("CHIP_LLM_API_KEY", ""))
     llm_timeout: float = field(default_factory=lambda: float(_env("CHIP_LLM_TIMEOUT", "180")))
 
+    # HTTP API (chip serve).  An empty api_key leaves the API open: fine on localhost only.
+    #   CHIP_API_KEY        clients send "Authorization: Bearer <key>"; /health stays open
+    #   CHIP_ALLOWED_HOSTS  comma-separated hostnames the MCP endpoint accepts besides localhost,
+    #                       e.g. "chip.example.azurecontainerapps.io"
+    api_key: str = field(default_factory=lambda: _env("CHIP_API_KEY", ""))
+    allowed_hosts: list[str] = field(default_factory=lambda: [
+        h.strip() for h in _env("CHIP_ALLOWED_HOSTS", "").split(",") if h.strip()])
+
     # retrieval / ranking
     k_neighbors: int = 15
     top_n: int = 3                 # actions shown to the technician

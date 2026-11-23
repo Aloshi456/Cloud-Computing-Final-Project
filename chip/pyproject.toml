@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+test = ["pytest>=7", "httpx>=0.24"]
 
 [project.scripts]
 chip = "chip.cli:main"
