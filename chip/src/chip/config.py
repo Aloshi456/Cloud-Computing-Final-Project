@@ -38,6 +38,8 @@ class Settings:
     api_key: str = field(default_factory=lambda: _env("CHIP_API_KEY", ""))
     allowed_hosts: list[str] = field(default_factory=lambda: [
         h.strip() for h in _env("CHIP_ALLOWED_HOSTS", "").split(",") if h.strip()])
+    # how often chip serve checks for a model promoted by `chip retrain`; 0 turns the check off
+    reload_seconds: float = field(default_factory=lambda: float(_env("CHIP_RELOAD_SECONDS", "60")))
 
     # retrieval / ranking
     k_neighbors: int = 15

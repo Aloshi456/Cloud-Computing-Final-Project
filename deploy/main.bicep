@@ -1,4 +1,5 @@
-// CHIP on Azure Container Apps: one app, an Azure Files share for /data, Log Analytics.
+// CHIP on Azure Container Apps: the app, a scheduled retrain job, an Azure Files share for /data,
+// Log Analytics.
 //
 // Deploy with deploy/deploy.sh, which registers the resource providers, fills the secure
 // parameters and smoke-tests the result. Everything lands in one resource group, so
@@ -36,6 +37,9 @@ param llmApiKey string = ''
 @minValue(0)
 @maxValue(1)
 param minReplicas int = 0
+
+@description('When the retrain job runs, as a cron expression in UTC. Default: 07:00 UTC daily (2-3 a.m. US Eastern).')
+param retrainSchedule string = '0 7 * * *'
 
 var suffix = uniqueString(resourceGroup().id)
 var appName = '${name}-app'
@@ -116,6 +120,21 @@ var baseSecrets = [
 ]
 var registrySecrets = useRegistry ? [{ name: 'registry-password', value: registryPassword }] : []
 
+var registries = useRegistry ? [
+  { server: registryServer, username: registryUsername, passwordSecretRef: 'registry-password' }
+] : []
+
+// The app and the retrain job mount the same share.
+// nobrl: SQLite's byte-range locks fail on SMB. Safe only with a single writer: the app runs
+// one replica (maxReplicas 1), and the job only reads the store, through a snapshot.
+// uid 10001 is the non-root `chip` user in the image.
+var dataVolume = {
+  name: 'data'
+  storageType: 'AzureFile'
+  storageName: storageLink
+  mountOptions: 'nobrl,uid=10001,file_mode=0600,dir_mode=0700'
+}
+
 var llmEnv = empty(llmBaseUrl) ? [] : [
   { name: 'CHIP_LLM_BASE_URL', value: llmBaseUrl }
   { name: 'CHIP_LLM_MODEL', value: llmModel }
@@ -138,9 +157,7 @@ resource app 'Microsoft.App/containerApps@2026-07-01' = {
         allowInsecure: false
       }
       secrets: concat(baseSecrets, registrySecrets)
-      registries: useRegistry ? [
-        { server: registryServer, username: registryUsername, passwordSecretRef: 'registry-password' }
-      ] : []
+      registries: registries
     }
     template: {
       containers: [
@@ -174,16 +191,7 @@ resource app 'Microsoft.App/containerApps@2026-07-01' = {
           ]
         }
       ]
-      volumes: [
-        {
-          name: 'data'
-          storageType: 'AzureFile'
-          storageName: storageLink
-          // nobrl: SQLite's byte-range locks fail on SMB. Safe only with a single replica (maxReplicas 1).
-          // uid 10001 is the non-root `chip` user in the image.
-          mountOptions: 'nobrl,uid=10001,file_mode=0600,dir_mode=0700'
-        }
-      ]
+      volumes: [dataVolume]
       scale: {
         minReplicas: minReplicas
         maxReplicas: 1
@@ -192,6 +200,48 @@ resource app 'Microsoft.App/containerApps@2026-07-01' = {
   }
 }
 
+// Scheduled retrain: `chip retrain` trains on a snapshot of the case store and promotes the new
+// heads only if they score no worse on validation. The app reloads them within a minute.
+resource retrain 'Microsoft.App/jobs@2026-07-01' = {
+  name: '${name}-retrain'
+  location: location
+  dependsOn: [envStorage]
+  properties: {
+    environmentId: env.id
+    workloadProfileName: 'Consumption'
+    configuration: {
+      triggerType: 'Schedule'
+      scheduleTriggerConfig: {
+        cronExpression: retrainSchedule
+        parallelism: 1
+        replicaCompletionCount: 1
+      }
+      replicaTimeout: 3600
+      replicaRetryLimit: 0 // a failed run leaves the live model in place; the next one tries again
+      secrets: registrySecrets
+      registries: registries
+    }
+    template: {
+      containers: [
+        {
+          name: 'retrain'
+          image: image
+          args: ['retrain'] // the image's entrypoint runs `chip retrain`
+          resources: {
+            cpu: json('2.0')
+            memory: '4Gi'
+          }
+          volumeMounts: [
+            { volumeName: 'data', mountPath: '/data' }
+          ]
+        }
+      ]
+      volumes: [dataVolume]
+    }
+  }
+}
+
 output url string = 'https://${app.properties.configuration.ingress.fqdn}'
 output appName string = app.name
 output storageAccount string = storage.name
+output retrainJob string = retrain.name

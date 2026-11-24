@@ -2,6 +2,7 @@
 
     chip synth            fill an empty case store with synthetic cases
     chip train            train the projection heads, calibrate p_success, tune the gate
+    chip retrain          train on a snapshot, promote only if no worse (the scheduled job)
     chip eval             replay evaluation on the newest cases
     chip serve            REST API + MCP over streamable HTTP
     chip mcp              MCP server over stdio
@@ -38,6 +39,11 @@ def cmd_train(args) -> None:
     out = train(settings, CaseStore(settings.db_path), make_encoder(settings), epochs=args.epochs, seed=args.seed)
     print(f"[train] best epoch {out['best_epoch']}: validation top-1 {out['val_top1']:.3f} "
           f"(before training {out['val_top1_before_training']:.3f}); checkpoint {out['checkpoint']}")
+
+
+def cmd_retrain(args) -> None:
+    from .retrain import retrain
+    retrain(epochs=args.epochs, seed=args.seed, tolerance=args.tolerance, force=args.force)
 
 
 def cmd_eval(args) -> None:
@@ -144,6 +150,12 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--seed", type=int, default=7); p.set_defaults(fn=cmd_synth)
     p = sub.add_parser("train"); p.add_argument("--epochs", type=int, default=200)
     p.add_argument("--seed", type=int, default=0); p.set_defaults(fn=cmd_train)
+    p = sub.add_parser("retrain"); p.add_argument("--epochs", type=int, default=200)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--tolerance", type=float, default=0.0,
+                   help="promote if the new validation top-1 is at least the live one minus this")
+    p.add_argument("--force", action="store_true", help="promote even if the new heads score worse")
+    p.set_defaults(fn=cmd_retrain)
     p = sub.add_parser("eval")
     p.add_argument("--llm-sample", type=int, default=0,
                    help="also run the LLM handoff on this many low-confidence test queries")

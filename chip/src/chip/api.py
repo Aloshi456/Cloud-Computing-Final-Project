@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import contextlib
 import hmac
+import threading
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -106,13 +107,23 @@ def create_app(rt: Runtime, mcp: bool = True) -> FastAPI:
     ) if server else None
     api_key = rt.settings.api_key
 
+    def watch_model(stop: threading.Event) -> None:
+        while not stop.wait(rt.settings.reload_seconds):
+            rt.reload_if_changed()
+
     @contextlib.asynccontextmanager
     async def lifespan(_app: FastAPI):
-        if server is None:
-            yield
-            return
-        async with server.session_manager.run():       # a mounted app's own lifespan does not run
-            yield
+        stop = threading.Event()
+        if rt.settings.reload_seconds > 0:              # pick up models promoted by `chip retrain`
+            threading.Thread(target=watch_model, args=(stop,), name="chip-model-watch", daemon=True).start()
+        try:
+            if server is None:
+                yield
+            else:
+                async with server.session_manager.run():   # a mounted app's own lifespan does not run
+                    yield
+        finally:
+            stop.set()
 
     app = FastAPI(title="CHIP prototype API", version="0.1.0", lifespan=lifespan)
     app.state.runtime = rt
