@@ -76,10 +76,17 @@ resource share 'Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01
   properties: { shareQuota: 5 }
 }
 
-resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
-  name: '${name}-env'
+// environmentMode needs API 2026-07-01. Left unset, Azure now creates an Express environment,
+// which rejects Azure Files storage (ExpressEnvironmentResourceNotSupported). The name differs
+// from the first attempt's Express 'chip-env', because a mode can't be changed in place.
+resource env 'Microsoft.App/managedEnvironments@2026-07-01' = {
+  name: '${name}-wp-env'
   location: location
   properties: {
+    environmentMode: 'WorkloadProfiles'
+    workloadProfiles: [
+      { name: 'Consumption', workloadProfileType: 'Consumption' } // serverless, scales to zero
+    ]
     appLogsConfiguration: {
       destination: 'log-analytics'
       logAnalyticsConfiguration: {
@@ -90,7 +97,7 @@ resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
   }
 }
 
-resource envStorage 'Microsoft.App/managedEnvironments/storages@2024-03-01' = {
+resource envStorage 'Microsoft.App/managedEnvironments/storages@2026-07-01' = {
   parent: env
   name: storageLink
   properties: {
@@ -115,12 +122,13 @@ var llmEnv = empty(llmBaseUrl) ? [] : [
   { name: 'CHIP_LLM_API_KEY', secretRef: 'llm-api-key' }
 ]
 
-resource app 'Microsoft.App/containerApps@2024-03-01' = {
+resource app 'Microsoft.App/containerApps@2026-07-01' = {
   name: appName
   location: location
   dependsOn: [envStorage]
   properties: {
     managedEnvironmentId: env.id
+    workloadProfileName: 'Consumption'
     configuration: {
       activeRevisionsMode: 'Single'
       ingress: {
