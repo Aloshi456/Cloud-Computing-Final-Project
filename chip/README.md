@@ -54,9 +54,11 @@ builds the image and smoke-tests `/health` on every push and pull request.
 | `CHIP_LLM_API_KEY` | empty | Bearer token, for Databricks |
 | `CHIP_API_KEY` | empty | If set, every route except `/health` (REST and `/mcp/`) needs `Authorization: Bearer <key>`. Empty leaves the API open: localhost only |
 | `CHIP_ALLOWED_HOSTS` | empty | Comma-separated hostnames `/mcp/` accepts besides localhost (DNS-rebinding protection; other hosts get 421) |
+| `CHIP_RELOAD_SECONDS` | `60` | How often `chip serve` checks for a model promoted by `chip retrain`; `0` turns it off |
 
 Heads are trained against one encoder. Change the encoder and you must run `chip train` again.
-Restart `chip serve` after retraining.
+`chip train` overwrites the live model; restart `chip serve` after it. `chip retrain` trains on a
+snapshot, promotes only if the new heads are no worse, and a running `chip serve` reloads them on its own.
 
 ## MCP tools
 
@@ -73,7 +75,7 @@ inline `state` (`platform`, `firmware`, `test_stage`, `failure_code`, `log_text`
 | `embed` / `similar_cases` / `rank_actions` / `confidence` | `service.py` |
 | Six-step handoff, payload, validator | `orchestrator.py` |
 | Feedback loop | `record_outcome` writes one row and reranks; closed cases join the retrieval index |
-| Scheduled retrain, promote only if better | Manual: `chip train`, then `chip eval` |
+| Scheduled retrain, promote only if better | `chip retrain` (validation top-1 against the live heads); on Azure a scheduled job, see `deploy/README.md` |
 
 ## Stubbed or simplified
 

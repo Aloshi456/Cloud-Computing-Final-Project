@@ -5,12 +5,14 @@
 #                                    creates the empty resource group (both free)
 #   ./deploy/deploy.sh               deploy (or update) and smoke-test
 #   ./deploy/deploy.sh --smoke       smoke-test the existing deployment only
+#   ./deploy/deploy.sh --retrain     run the retrain job now, wait for it, show its report
 #
 # Settings (environment variables, all optional):
 #   CHIP_RG          resource group                  default chip-rg
 #   CHIP_LOCATION    region                          default canadacentral
 #   CHIP_IMAGE       linux/amd64 image               default ghcr.io/aloshi456/chip:latest
 #   CHIP_MIN_REPLICAS  0 = scale to zero, 1 = warm   default 0
+#   CHIP_RETRAIN_SCHEDULE  cron, UTC               default 0 7 * * * (daily)
 #   GHCR_USERNAME / GHCR_TOKEN   only for a private image (token needs read:packages)
 #   CHIP_LLM_BASE_URL / CHIP_LLM_MODEL / CHIP_LLM_API_KEY   optional LLM handoff
 #
@@ -70,7 +72,31 @@ smoke() {
     log "OK. URL: $url   API key: $KEY_FILE"
 }
 
+retrain_now() {
+    local job="chip-retrain" run status
+    run="$(az containerapp job start -g "$RG" -n "$job" --query name -o tsv)" \
+        || die "could not start $job: run ./deploy/deploy.sh first"
+    log "started $run (training on CPU takes several minutes)"
+    for _ in $(seq 1 120); do
+        status="$(az containerapp job execution show -g "$RG" -n "$job" --job-execution-name "$run" \
+            --query properties.status -o tsv)"
+        [[ "$status" == Running || "$status" == Processing ]] || break
+        sleep 15
+    done
+    echo "  $run: $status"
+    [[ "$status" == Succeeded ]] || die "retrain $status; logs: az containerapp job logs show -g $RG -n $job --execution $run --container retrain"
+    log "retrain_report.json from the share:"
+    local share tmp
+    share="$(az deployment group show -g "$RG" -n chip --query properties.outputs.storageAccount.value -o tsv)"
+    tmp="$(mktemp)"
+    az storage file download --account-name "$share" -s chip-data -p retrain_report.json --dest "$tmp" \
+        --auth-mode key --only-show-errors -o none && cat "$tmp"; echo
+    rm -f "$tmp"
+    log "a running app loads a promoted model within about two minutes; /health shows model_updated"
+}
+
 if [[ "$MODE" == "--smoke" ]]; then smoke; exit 0; fi
+if [[ "$MODE" == "--retrain" ]]; then retrain_now; exit 0; fi
 [[ "$MODE" == "deploy" || "$MODE" == "--what-if" ]] || die "unknown option $MODE"
 
 log "registering resource providers (one-time, free)"
@@ -101,6 +127,8 @@ p = {
     "llmModel": e.get("CHIP_LLM_MODEL", ""),
     "llmApiKey": e.get("CHIP_LLM_API_KEY", ""),
 }
+if e.get("CHIP_RETRAIN_SCHEDULE"):
+    p["retrainSchedule"] = e["CHIP_RETRAIN_SCHEDULE"]
 json.dump({"$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
            "contentVersion": "1.0.0.0", "parameters": {k: {"value": v} for k, v in p.items()}},
           open(sys.argv[1], "w"))
