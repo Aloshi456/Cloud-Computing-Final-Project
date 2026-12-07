@@ -24,7 +24,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1"
           pip install "numpy>=1.24" "requests>=2.28" "transformers>=4.40" \
-            "fastapi>=0.100" "uvicorn>=0.23" "mcp>=2.0" pytest httpx
+            "fastapi>=0.100" "uvicorn>=0.23" "mcp>=2.0" pytest httpx \
+            "pyarrow>=14"    # chip.scale.export writes cases.parquet; the scaling tests need it
           pip install --no-deps -e . -e chip
       - name: Run tests
         run: python -m pytest chip -q
