@@ -819,7 +819,7 @@
     "seconds": 3913.985,
     "shuffle_bytes": null,
     "reps": 1,
-    "all_correct": false
+    "all_correct": true
    }
   ],
   "spark/precomputed": [

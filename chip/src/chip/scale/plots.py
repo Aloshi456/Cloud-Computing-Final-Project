@@ -23,7 +23,27 @@ def load():
     df["key"] = df["impl"] + "/" + df["variant"].where(df["impl"] != "python", df["variant"])
     df.loc[(df.job == "A") & (df.impl == "python"), "key"] = "python"
     df["detail"] = df["detail"].apply(lambda s: json.loads(s) if isinstance(s, str) and s else {})
+    df["checked_by"] = ""
+    _apply_offline_checks(df)
     return df
+
+
+def _apply_offline_checks(df) -> None:
+    """Fill in the verdict of runs that had no single-node reference when they ran.
+
+    The 100K Spark encoder run was checked afterwards against the precomputed reference
+    (encoder_100k_check.json). A check with no mismatches marks the matching rows correct.
+    """
+    import re
+    for path in sorted(RESULTS.glob("*_check.json")):
+        for c in json.loads(path.read_text(encoding="utf-8")).get("checks", []):
+            m = re.fullmatch(r"knn_spark_(\w+?)_w(\d+)", c.get("got", ""))
+            if not m or c.get("mismatched") != 0:
+                continue
+            rows = ((df.job == "B") & (df.impl == "spark") & (df.variant == m[1])
+                    & (df["size"] == c["size"]) & (df.workers == int(m[2])) & df.correct.isna())
+            df.loc[rows, "correct"] = True
+            df.loc[rows, "checked_by"] = f"{c['reference']} ({path.name})"
 
 
 def medians(df):
@@ -32,6 +52,7 @@ def medians(df):
     out["shuffle_bytes"] = g["shuffle_bytes"].median()
     out["reps"] = g.size()
     out["all_correct"] = g["correct"].apply(lambda s: bool((s.astype(str) == "True").all()))
+    out["checked_by"] = g["checked_by"].agg(lambda s: next((x for x in s if x), ""))
     return out.reset_index()
 
 
@@ -174,13 +195,26 @@ def markdown(m) -> str:
         lines += [f"### Job {job} (median seconds; ✓ = every run matched the single-node output)", "",
                   "| impl | cases | " + " | ".join(f"{w}w" for w in ws) + " |",
                   "|---|---:|" + "---:|" * len(ws)]
+        notes = []
         for (key, n), s in sub.groupby(["key", "size"]):
             cells = []
             for w in ws:
                 r = s[s.workers == w]
-                cells.append("" if r.empty else f"{float(r.seconds.iloc[0]):.2f}{' ✓' if r.all_correct.iloc[0] else ''}")
+                if r.empty:
+                    cells.append("")
+                    continue
+                mark = " ✓" if r.all_correct.iloc[0] else ""
+                if r.checked_by.iloc[0]:
+                    mark += "†"
+                    notes.append(f"{key}, {SIZE_LABEL.get(int(n), n)} cases, {w}w: "
+                                 f"checked afterwards against {r.checked_by.iloc[0]}")
+                cells.append(f"{float(r.seconds.iloc[0]):.2f}{mark}")
             lines.append(f"| {key} | {SIZE_LABEL.get(int(n), n)} | " + " | ".join(cells) + " |")
         lines.append("")
+        if notes:
+            lines += ["† No single-node encoder reference exists at this size (about 1 h on CPU). "
+                      "At 10K the CPU-encoder and GPU-precomputed references agree, so the "
+                      "precomputed one is used:", ""] + [f"* {x}" for x in notes] + [""]
     return "\n".join(lines)
 
 
