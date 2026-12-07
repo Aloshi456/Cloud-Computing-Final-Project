@@ -114,7 +114,7 @@ class Ranker:
             if not len(self.zs):
                 return []
             sims = self.zs @ zq
-            order = np.argsort(-sims)
+            order = np.argsort(-sims, kind="stable")      # ties -> lower index (older case) first
             out = [(int(i), float(sims[i])) for i in order if self.case_ids[int(i)] != exclude]
         return out[:k]
 

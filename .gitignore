@@ -20,3 +20,7 @@ examples/t_rex/cache/
 examples/t_rex/artifacts/
 # deploy/deploy.sh: generated API key
 deploy/.chip-api-key
+
+# chip scaling study: generated data, local Hadoop, results scratch
+chip/data_scale/
+tools/
