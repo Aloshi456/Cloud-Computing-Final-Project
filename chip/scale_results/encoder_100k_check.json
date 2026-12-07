@@ -1,0 +1,25 @@
+{
+  "note": "No single-node encoder reference exists at 100K (not run: about 1 h on CPU). At 10K the CPU-encoder reference equals the GPU-precomputed reference under the tie rule, so the precomputed reference is used to check the 100K Spark encoder output.",
+  "checks": [
+    {
+      "size": 10000,
+      "got": "knn_local_encoder",
+      "reference": "knn_local_precomputed",
+      "queries": 1000,
+      "exact": 756,
+      "tie_equivalent": 244,
+      "mismatched": 0,
+      "mismatched_ids": []
+    },
+    {
+      "size": 100000,
+      "got": "knn_spark_encoder_w4",
+      "reference": "knn_local_precomputed",
+      "queries": 1000,
+      "exact": 350,
+      "tie_equivalent": 650,
+      "mismatched": 0,
+      "mismatched_ids": []
+    }
+  ]
+}

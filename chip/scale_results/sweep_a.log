@@ -1,0 +1,609 @@
+[scale] A hadoop   combiner     n=600      w=1 rep=0    2.706s correct=True
+[scale] A hadoop   combiner     n=600      w=1 rep=1    2.667s correct=True
+[scale] A hadoop   combiner     n=600      w=1 rep=2    2.694s correct=True
+[scale] A hadoop   nocombiner   n=600      w=1 rep=0    2.700s correct=True
+[scale] A hadoop   nocombiner   n=600      w=1 rep=1    2.680s correct=True
+[scale] A hadoop   nocombiner   n=600      w=1 rep=2    2.692s correct=True
+[scale] A hadoop   combiner     n=600      w=2 rep=0    2.752s correct=True
+[scale] A hadoop   combiner     n=600      w=2 rep=1    2.722s correct=True
+[scale] A hadoop   combiner     n=600      w=2 rep=2    2.816s correct=True
+[scale] A hadoop   nocombiner   n=600      w=2 rep=0    2.724s correct=True
+[scale] A hadoop   nocombiner   n=600      w=2 rep=1    2.673s correct=True
+[scale] A hadoop   nocombiner   n=600      w=2 rep=2    2.681s correct=True
+[scale] A hadoop   combiner     n=600      w=4 rep=0    2.701s correct=True
+[scale] A hadoop   combiner     n=600      w=4 rep=1    2.677s correct=True
+[scale] A hadoop   combiner     n=600      w=4 rep=2    2.718s correct=True
+[scale] A hadoop   nocombiner   n=600      w=4 rep=0    2.740s correct=True
+[scale] A hadoop   nocombiner   n=600      w=4 rep=1    2.732s correct=True
+[scale] A hadoop   nocombiner   n=600      w=4 rep=2    2.729s correct=True
+[scale] A hadoop   combiner     n=600      w=8 rep=0    3.732s correct=True
+[scale] A hadoop   combiner     n=600      w=8 rep=1    2.730s correct=True
+[scale] A hadoop   combiner     n=600      w=8 rep=2    2.673s correct=True
+[scale] A hadoop   nocombiner   n=600      w=8 rep=0    2.726s correct=True
+[scale] A hadoop   nocombiner   n=600      w=8 rep=1    2.768s correct=True
+[scale] A hadoop   nocombiner   n=600      w=8 rep=2    2.735s correct=True
+[scale] A hadoop   combiner     n=10000    w=1 rep=0    2.729s correct=True
+[scale] A hadoop   combiner     n=10000    w=1 rep=1    2.743s correct=True
+[scale] A hadoop   combiner     n=10000    w=1 rep=2    2.700s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=1 rep=0    2.745s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=1 rep=1    2.692s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=1 rep=2    2.782s correct=True
+[scale] A hadoop   combiner     n=10000    w=2 rep=0    2.738s correct=True
+[scale] A hadoop   combiner     n=10000    w=2 rep=1    2.758s correct=True
+[scale] A hadoop   combiner     n=10000    w=2 rep=2    2.686s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=2 rep=0    2.700s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=2 rep=1    2.787s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=2 rep=2    2.861s correct=True
+[scale] A hadoop   combiner     n=10000    w=4 rep=0    3.779s correct=True
+[scale] A hadoop   combiner     n=10000    w=4 rep=1    3.776s correct=True
+[scale] A hadoop   combiner     n=10000    w=4 rep=2    3.791s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=4 rep=0    3.771s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=4 rep=1    3.723s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=4 rep=2    3.757s correct=True
+[scale] A hadoop   combiner     n=10000    w=8 rep=0    3.778s correct=True
+[scale] A hadoop   combiner     n=10000    w=8 rep=1    3.751s correct=True
+[scale] A hadoop   combiner     n=10000    w=8 rep=2    3.841s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=8 rep=0    3.799s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=8 rep=1    3.792s correct=True
+[scale] A hadoop   nocombiner   n=10000    w=8 rep=2    3.781s correct=True
+[scale] A hadoop   combiner     n=100000   w=1 rep=0    3.735s correct=True
+[scale] A hadoop   combiner     n=100000   w=1 rep=1    3.885s correct=True
+[scale] A hadoop   combiner     n=100000   w=1 rep=2    3.725s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=1 rep=0    3.811s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=1 rep=1    3.812s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=1 rep=2    3.711s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=0    3.825s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=1    3.752s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=2    3.755s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=0    3.727s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=1    3.727s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=2    3.714s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=0    3.752s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=1    3.793s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=2    3.741s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=0    3.737s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=1    3.751s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=2    3.773s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=0    3.777s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=1    3.794s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=2    3.779s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=0    3.777s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=1    3.821s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=2    3.805s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=1 rep=1    3.822s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=1 rep=2    3.688s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=0    4.035s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=1    4.393s correct=True
+[scale] A hadoop   combiner     n=100000   w=2 rep=2    4.115s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=0    4.064s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=1    4.034s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=2 rep=2    4.229s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=0    4.605s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=1    4.494s correct=True
+[scale] A hadoop   combiner     n=100000   w=4 rep=2    5.473s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=0    4.289s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=1    4.291s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=4 rep=2    4.202s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=0    5.008s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=1    4.195s correct=True
+[scale] A hadoop   combiner     n=100000   w=8 rep=2    4.153s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=0    4.119s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=1    5.037s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=2    5.165s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=0    8.063s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=1    8.032s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=2    8.031s correct=True
+[scale] A hadoop   nocombiner   n=100000   w=8 rep=2    3.740s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=0    5.568s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=1    6.579s correct=True
+[scale] A hadoop   combiner     n=1000000  w=1 rep=2    6.573s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=1 rep=0    7.605s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=1 rep=1    7.576s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=1 rep=2    7.558s correct=True
+[scale] A hadoop   combiner     n=1000000  w=2 rep=0    4.562s correct=True
+[scale] A hadoop   combiner     n=1000000  w=2 rep=1    4.551s correct=True
+[scale] A hadoop   combiner     n=1000000  w=2 rep=2    4.868s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=2 rep=0    5.768s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=2 rep=1    5.765s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=2 rep=2    6.787s correct=True
+[scale] A hadoop   combiner     n=1000000  w=4 rep=0    4.960s correct=True
+[scale] A hadoop   combiner     n=1000000  w=4 rep=1    4.749s correct=True
+[scale] A hadoop   combiner     n=1000000  w=4 rep=2    4.899s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=4 rep=0    7.006s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=4 rep=1    6.866s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=4 rep=2    5.906s correct=True
+[scale] A hadoop   combiner     n=1000000  w=8 rep=0    4.816s correct=True
+[scale] A hadoop   combiner     n=1000000  w=8 rep=1    4.672s correct=True
+[scale] A hadoop   combiner     n=1000000  w=8 rep=2    4.772s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=8 rep=0    5.812s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=8 rep=1    5.705s correct=True
+[scale] A hadoop   nocombiner   n=1000000  w=8 rep=2    5.914s correct=True
+The system cannot find the path specified.
+Missing Python executable 'c:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Scripts\python.exe', defaulting to 'C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=600      w=1 rep=0   27.721s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=600      w=1 rep=1   23.805s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=600      w=1 rep=2   22.102s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=600      w=1 rep=0   22.460s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=600      w=1 rep=1   22.914s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=600      w=1 rep=2   23.301s correct=True
+[scale] A spark    dataframe    n=600      w=1 rep=0   14.556s correct=True
+[scale] A spark    dataframe    n=600      w=1 rep=1   12.546s correct=True
+[scale] A spark    dataframe    n=600      w=1 rep=2   10.845s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=10000    w=1 rep=0   23.733s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=10000    w=1 rep=1   22.955s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=10000    w=1 rep=2   23.169s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=10000    w=1 rep=0   23.171s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=10000    w=1 rep=1   22.838s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    nocombine    n=10000    w=1 rep=2   23.176s correct=True
+[scale] A spark    dataframe    n=10000    w=1 rep=0   11.110s correct=True
+[scale] A spark    dataframe    n=10000    w=1 rep=1   11.204s correct=True
+[scale] A spark    dataframe    n=10000    w=1 rep=2   11.581s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+[scale] A spark    combine      n=100000   w=1 rep=0   23.076s correct=True
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling
+C:\Users\mrala\Documents\Cloud Computing\Contrastive Language Model\CLM\.venv-spark\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\shuffle.py:65: UserWarning: Please install psutil to have better support with spilling

@@ -1,0 +1,26 @@
+{
+ "first_attempt": {
+  "top1": 0.6744,
+  "top3": 0.9186,
+  "n": 86
+ },
+ "all_states": {
+  "top1": 0.7115,
+  "top3": 0.9327,
+  "n": 104
+ },
+ "neighbor_lookups_injected": 104,
+ "eval_report": {
+  "first_attempt": {
+   "top1": 0.6744,
+   "top3": 0.9186,
+   "n": 86
+  },
+  "all_states": {
+   "top1": 0.7115,
+   "top3": 0.9327,
+   "n": 104
+  }
+ },
+ "matches_eval_report": true
+}

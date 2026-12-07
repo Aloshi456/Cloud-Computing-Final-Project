@@ -358,11 +358,18 @@ def generate(store: CaseStore, n_cases: int = 600, seed: int = 7) -> dict:
     store.put_actions(actions)
     store.put_sop_chunks(chunks)
     offsets = sorted(rng.uniform(0, SPAN_DAYS * 86400) for _ in range(n_cases))
+    width = max(5, len(str(n_cases)))     # fixed width keeps string order == numeric order
+    with store.bulk():
+        _fill_cases(store, rng, offsets, width)
+    return store.counts()
+
+
+def _fill_cases(store: CaseStore, rng: random.Random, offsets: list[float], width: int) -> None:
     for i, off in enumerate(offsets):
         opened = START + timedelta(seconds=off)
         f = new_failure(rng, opened, t=off / (SPAN_DAYS * 86400))
         truth = f.pop("_truth")
-        case_id = f"C-{i + 1:05d}"
+        case_id = f"C-{i + 1:0{width}d}"
         store.open_case(case_id, **f)
         at = opened
         for action_id in _technician_attempts(rng, truth):
@@ -376,4 +383,3 @@ def generate(store: CaseStore, n_cases: int = 600, seed: int = 7) -> dict:
                 break
         else:
             store.escalate(case_id, at=(at + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%S"))
-    return store.counts()

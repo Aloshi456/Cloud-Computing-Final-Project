@@ -1,0 +1,12 @@
+[
+  {"Name": "A spark 1M x4", "ActionOnFailure": "CONTINUE", "Type": "CUSTOM_JAR", "Jar": "command-runner.jar",
+   "Args": ["bash", "-c", "aws s3 cp s3://BUCKET/chip/code/run_step.sh /tmp/r.sh && bash /tmp/r.sh s3://BUCKET/chip a-spark 1000000 4"]},
+  {"Name": "A streaming 1M x4", "ActionOnFailure": "CONTINUE", "Type": "CUSTOM_JAR", "Jar": "command-runner.jar",
+   "Args": ["bash", "-c", "aws s3 cp s3://BUCKET/chip/code/run_step.sh /tmp/r.sh && bash /tmp/r.sh s3://BUCKET/chip a-stream 1000000 4"]},
+  {"Name": "A streaming no combiner 1M x4", "ActionOnFailure": "CONTINUE", "Type": "CUSTOM_JAR", "Jar": "command-runner.jar",
+   "Args": ["bash", "-c", "aws s3 cp s3://BUCKET/chip/code/run_step.sh /tmp/r.sh && bash /tmp/r.sh s3://BUCKET/chip a-stream-nocomb 1000000 4"]},
+  {"Name": "B precomputed 100K x4", "ActionOnFailure": "CONTINUE", "Type": "CUSTOM_JAR", "Jar": "command-runner.jar",
+   "Args": ["bash", "-c", "aws s3 cp s3://BUCKET/chip/code/run_step.sh /tmp/r.sh && bash /tmp/r.sh s3://BUCKET/chip b-pre 100000 4"]},
+  {"Name": "B encoder 100K x4", "ActionOnFailure": "CONTINUE", "Type": "CUSTOM_JAR", "Jar": "command-runner.jar",
+   "Args": ["bash", "-c", "aws s3 cp s3://BUCKET/chip/code/run_step.sh /tmp/r.sh && bash /tmp/r.sh s3://BUCKET/chip b-enc 100000 4"]}
+]

@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -80,9 +81,26 @@ class CaseStore:
         self._db = sqlite3.connect(self.path, check_same_thread=False)
         self._db.row_factory = sqlite3.Row
         self._lock = threading.RLock()
+        self._defer = 0
         with self._lock:
             self._db.executescript(_SCHEMA)
             self._db.commit()
+
+    def _commit(self) -> None:
+        if not self._defer:
+            self._db.commit()
+
+    @contextmanager
+    def bulk(self):
+        """Defer commits to the end of the block: one transaction for a large synthetic load."""
+        with self._lock:
+            self._defer += 1
+            try:
+                yield self
+            finally:
+                self._defer -= 1
+                if not self._defer:
+                    self._db.commit()
 
     def close(self) -> None:
         with self._lock:
@@ -125,7 +143,7 @@ class CaseStore:
                 " slot, opened_at) VALUES (?,?,?,?,?,?,?,?,?)",
                 (case_id, serial, platform, firmware, test_stage, failure_code, log_text, slot,
                  opened_at or now_iso()))
-            self._db.commit()
+            self._commit()
         return case_id
 
     def next_case_id(self) -> str:
@@ -161,7 +179,7 @@ class CaseStore:
             if outcome == "fixed":
                 self._db.execute("UPDATE cases SET final_disposition='fixed', closed_at=? WHERE case_id=?",
                                  (at, case_id))
-            self._db.commit()
+            self._commit()
         return {"case_id": case_id, "action_seq": seq, "action_id": action_id, "source": source,
                 "outcome": outcome}
 
@@ -170,7 +188,7 @@ class CaseStore:
             cur = self._db.execute(
                 "UPDATE cases SET final_disposition='escalated', closed_at=? "
                 "WHERE case_id=? AND final_disposition IS NULL", (at or now_iso(), case_id))
-            self._db.commit()
+            self._commit()
             if cur.rowcount == 0:
                 raise ValueError(f"case {case_id} is unknown or already closed")
 

@@ -7,6 +7,8 @@
     chip serve            REST API + MCP over streamable HTTP
     chip mcp              MCP server over stdio
     chip demo             walk fresh synthetic failures through the full loop
+    chip export           write a case store as cases.tsv / cases.parquet for Hadoop and Spark
+    chip scale-demo       run Job B on Spark and show it ranks like the single-node path
 """
 from __future__ import annotations
 
@@ -142,6 +144,19 @@ def cmd_demo(args) -> None:
         print(f"  case store: {len(c['attempts'])} rows, final_disposition {c['final_disposition']}\n")
 
 
+def cmd_export(args) -> None:
+    from .scale.export import export
+    settings = Settings()
+    export(args.db or settings.db_path, args.out)
+
+
+def cmd_scale_demo(args) -> None:
+    from .scale.demo import run
+    out = run(args.workers, args.cases)
+    if not out["replay"].get("matches_eval_report") or out["shown_same"] != out["shown"]:
+        raise SystemExit("chip: the Spark path did not reproduce the single-node ranking")
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="chip", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -165,6 +180,11 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("mcp"); p.set_defaults(fn=cmd_mcp)
     p = sub.add_parser("demo"); p.add_argument("--seed", type=int, default=11)
     p.add_argument("--no-llm", action="store_true"); p.set_defaults(fn=cmd_demo)
+    p = sub.add_parser("export"); p.add_argument("--out", required=True)
+    p.add_argument("--db", default=None, help="case store to export (default: CHIP_DATA_DIR's)")
+    p.set_defaults(fn=cmd_export)
+    p = sub.add_parser("scale-demo"); p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--cases", type=int, default=3); p.set_defaults(fn=cmd_scale_demo)
     args = ap.parse_args(argv)
     try:
         args.fn(args)
