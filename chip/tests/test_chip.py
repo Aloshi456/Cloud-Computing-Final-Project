@@ -79,6 +79,22 @@ def test_clean_log_drops_info_timestamps_and_control_chars():
     assert "Already tried" in build_state("p", "f", "s", "c", log, ["Reseat DIMM"])
 
 
+def test_clean_log_reads_short_level_tags():
+    v1 = ("[2026-07-01 10:00:00] INFO  MTT run 4711 start\n"
+          "[2026-07-01 10:00:05] WARN  fan 3 rpm low\n"
+          "[2026-07-01 10:00:09] ERROR DIMM B2 failed memory training\n"
+          "[2026-07-01 10:00:12] FAIL  TEST RESULT: FAIL code=DIMM_INIT_FAIL")
+    v2 = ("2026-07-01 10:00:00.120 <I> mtt2: MTT run 4711 start\n"
+          "2026-07-01 10:00:05.481 <W> mtt2: fan 3 rpm low\n"
+          "2026-07-01 10:00:09.007 <E> mtt2: DIMM B2 failed memory training\n"
+          "2026-07-01 10:00:12.930 <F> mtt2: TEST RESULT: FAIL code=DIMM_INIT_FAIL")
+    assert clean_log(v2) == clean_log(v1)
+    assert "MTT run" not in clean_log(v2)              # <I> lines are INFO chatter
+    assert clean_log("[E] DIMM B2 failed") == "ERROR DIMM B2 failed"
+    # Text that only looks like a tag is left alone.
+    assert clean_log("<EOF> reached") == "<EOF> reached"
+
+
 def test_rank_actions_shape_and_tried_actions_excluded(rig):
     _, store, service = rig
     case_id = _open(store)

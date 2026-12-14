@@ -81,8 +81,30 @@ CHIP top-1 by segment:
   - **The new failure code:** too few cases to learn from, and escalated cases record no fix.
   - **Truncated logs.**
   - **False credit** on the bad batch (20%) and on intermittent faults (30%). Better ranking can't fix this, because the retest itself is what passes.
-- **`clean_log` doesn't recognise the new log format's level tags (`<E>`, `<I>`).** On the laptop model the gate never fast-paths these cases.
+- **The new log format** was mishandled by `clean_log`. It is fixed now; see the next section.
 - **Comparisons across seeds and models are approximate.** Read the trends, not the exact differences.
+
+## The `clean_log` fix for v2 logs
+
+The new tester writes `2026-12-13 07:12:03.123 <E> mtt2: DIMM B2 failed`. `clean_log` didn't recognise
+`<E>`, so every v2 line was kept, INFO chatter included, along with the `<E> mtt2:` prefix. `clean_log` now maps short level
+tags (`<I>`, `<W>`, `<E>`, `<F>`, also `[E]`) to the full level names and drops the tester's name after a tag. A v2 log
+now cleans to the same text as a v1 log.
+
+`realistic_28d_bge_logv2fix.*` is the laptop run again with the same seed and settings. The world diverges a little once
+CHIP's suggestions differ, because the technicians follow them, so the case counts differ.
+
+| | Before fix | After fix |
+|---|---|---|
+| v2 logs: CHIP top-1 | 50% | 57% |
+| v2 logs: fast path | 0% | 23% (75% top-1) |
+| All cases: CHIP top-1 | 59% | 60% |
+| All cases: fast path | 16% | 22% |
+| Week 4: CHIP top-1 | 52% | 60% |
+| Last retrain, val top-1 | 0.649 | 0.691 |
+
+V2 cases are no longer stuck behind the review step, and the week-4 drop mostly goes away. The new failure code is
+still unlearned: 0% on 13 cases.
 
 ## Latency on Azure
 

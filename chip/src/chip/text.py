@@ -12,6 +12,10 @@ from typing import Iterable
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _TIMESTAMP = re.compile(r"^\s*\[?\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?\]?\s*")
 _LEVEL = re.compile(r"^(INFO|DEBUG|TRACE|WARN|WARNING|ERROR|FAIL|FATAL|CRIT)\b\s*", re.I)
+# Short level tags (`<E>`, `[W]`) as some testers write them, optionally followed by the
+# tester's own name (`<E> mtt2: ...`), which says nothing about the failure.
+_SHORT_LEVEL = re.compile(r"^[<\[]([DIWEFC])[>\]]\s*(?:[a-z][a-z0-9_-]*:\s+)?")
+_SHORT_NAMES = {"D": "DEBUG", "I": "INFO", "W": "WARN", "E": "ERROR", "F": "FAIL", "C": "CRIT"}
 _KEEP = {"WARN", "WARNING", "ERROR", "FAIL", "FATAL", "CRIT"}
 MAX_LOG_LINES = 24
 
@@ -27,6 +31,7 @@ def clean_log(log_text: str | None, max_lines: int = MAX_LOG_LINES) -> str:
         line = _TIMESTAMP.sub("", _CONTROL.sub("", raw)).strip()
         if not line:
             continue
+        line = _SHORT_LEVEL.sub(lambda s: _SHORT_NAMES[s.group(1)] + " ", line)
         m = _LEVEL.match(line)
         level = m.group(1).upper() if m else None
         body = " ".join(line.split())

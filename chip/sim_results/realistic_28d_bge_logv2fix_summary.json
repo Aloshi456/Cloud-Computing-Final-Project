@@ -1,0 +1,391 @@
+{
+ "world": "realistic",
+ "seed": 1,
+ "days": 28,
+ "start": "2026-12-01",
+ "bench": "local",
+ "config": {
+  "cases_per_day": 40,
+  "weekend_factor": 0.4,
+  "p_intermittent": 0.06,
+  "p_intermittent_pass": 0.5,
+  "p_temporary": 0.3,
+  "p_second_fault": 0.05,
+  "p_return": 0.85,
+  "return_days": [
+   1.0,
+   10.0
+  ],
+  "p_follow_chip": 0.8,
+  "p_mislabel": 0.03,
+  "p_truncated": 0.04,
+  "log_v2_day": 12,
+  "p_log_v2": 0.5,
+  "batch": {
+   "family": "PSU_FAULT",
+   "fix": "A-022",
+   "platform": "Atlas-G5",
+   "start_day": 8,
+   "end_day": 15,
+   "extra_per_day": 6.0
+  },
+  "drift_day": 15,
+  "p_new_firmware": 0.3,
+  "new_code_day": 20,
+  "p_new_code": 0.04
+ },
+ "history_cases": 1061,
+ "summary": {
+  "overall": {
+   "n": 1125,
+   "chip_top1": 0.599,
+   "chip_top3": 0.916,
+   "fast_path": 0.22,
+   "fast_path_top1": 0.789,
+   "first_action_real": 0.545,
+   "recorded_fixed": 0.916,
+   "real_fixed": 0.854,
+   "false_credit": 0.061,
+   "escalated": 0.084,
+   "came_back": 0.049,
+   "mean_actions": 1.61,
+   "mean_minutes": 25.6
+  },
+  "by_week": {
+   "week 1": {
+    "n": 262,
+    "chip_top1": 0.599,
+    "chip_top3": 0.916,
+    "fast_path": 0.248,
+    "fast_path_top1": 0.769,
+    "first_action_real": 0.561,
+    "recorded_fixed": 0.905,
+    "real_fixed": 0.851,
+    "false_credit": 0.053,
+    "escalated": 0.095,
+    "came_back": 0.046,
+    "mean_actions": 1.61,
+    "mean_minutes": 24.2
+   },
+   "week 2": {
+    "n": 351,
+    "chip_top1": 0.635,
+    "chip_top3": 0.926,
+    "fast_path": 0.12,
+    "fast_path_top1": 0.857,
+    "first_action_real": 0.55,
+    "recorded_fixed": 0.923,
+    "real_fixed": 0.846,
+    "false_credit": 0.077,
+    "escalated": 0.077,
+    "came_back": 0.074,
+    "mean_actions": 1.57,
+    "mean_minutes": 24.1
+   },
+   "week 3": {
+    "n": 268,
+    "chip_top1": 0.552,
+    "chip_top3": 0.899,
+    "fast_path": 0.187,
+    "fast_path_top1": 0.76,
+    "first_action_real": 0.53,
+    "recorded_fixed": 0.91,
+    "real_fixed": 0.851,
+    "false_credit": 0.06,
+    "escalated": 0.09,
+    "came_back": 0.049,
+    "mean_actions": 1.62,
+    "mean_minutes": 25.9
+   },
+   "week 4": {
+    "n": 244,
+    "chip_top1": 0.598,
+    "chip_top3": 0.922,
+    "fast_path": 0.369,
+    "fast_path_top1": 0.789,
+    "first_action_real": 0.537,
+    "recorded_fixed": 0.922,
+    "real_fixed": 0.873,
+    "false_credit": 0.049,
+    "escalated": 0.078,
+    "came_back": 0.016,
+    "mean_actions": 1.64,
+    "mean_minutes": 29.0
+   }
+  },
+  "by_segment": {
+   "batch": {
+    "n": 39,
+    "chip_top1": 0.821,
+    "chip_top3": 0.974,
+    "fast_path": 0.026,
+    "fast_path_top1": 0.0,
+    "first_action_real": 0.641,
+    "recorded_fixed": 0.974,
+    "real_fixed": 0.897,
+    "false_credit": 0.077,
+    "escalated": 0.026,
+    "came_back": 0.077,
+    "mean_actions": 1.46,
+    "mean_minutes": 17.8
+   },
+   "new_firmware": {
+    "n": 134,
+    "chip_top1": 0.522,
+    "chip_top3": 0.903,
+    "fast_path": 0.261,
+    "fast_path_top1": 0.657,
+    "first_action_real": 0.507,
+    "recorded_fixed": 0.851,
+    "real_fixed": 0.813,
+    "false_credit": 0.037,
+    "escalated": 0.149,
+    "came_back": 0.015,
+    "mean_actions": 1.72,
+    "mean_minutes": 31.0
+   },
+   "new_code": {
+    "n": 13,
+    "chip_top1": 0.0,
+    "chip_top3": 0.615,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.0,
+    "recorded_fixed": 0.769,
+    "real_fixed": 0.538,
+    "false_credit": 0.231,
+    "escalated": 0.231,
+    "came_back": 0.077,
+    "mean_actions": 2.38,
+    "mean_minutes": 39.9
+   },
+   "return": {
+    "n": 55,
+    "chip_top1": 0.473,
+    "chip_top3": 0.927,
+    "fast_path": 0.164,
+    "fast_path_top1": 0.444,
+    "first_action_real": 0.455,
+    "recorded_fixed": 0.945,
+    "real_fixed": 0.745,
+    "false_credit": 0.2,
+    "escalated": 0.055,
+    "came_back": 0.145,
+    "mean_actions": 1.53,
+    "mean_minutes": 21.4
+   },
+   "second_fault": {
+    "n": 58,
+    "chip_top1": 0.638,
+    "chip_top3": 0.931,
+    "fast_path": 0.259,
+    "fast_path_top1": 0.867,
+    "first_action_real": 0.603,
+    "recorded_fixed": 0.914,
+    "real_fixed": 0.897,
+    "false_credit": 0.017,
+    "escalated": 0.086,
+    "came_back": 0.017,
+    "mean_actions": 1.55,
+    "mean_minutes": 23.7
+   },
+   "intermittent": {
+    "n": 61,
+    "chip_top1": 0.475,
+    "chip_top3": 0.918,
+    "fast_path": 0.213,
+    "fast_path_top1": 0.692,
+    "first_action_real": 0.459,
+    "recorded_fixed": 0.984,
+    "real_fixed": 0.607,
+    "false_credit": 0.377,
+    "escalated": 0.016,
+    "came_back": 0.262,
+    "mean_actions": 1.3,
+    "mean_minutes": 16.0
+   },
+   "log_v2": {
+    "n": 301,
+    "chip_top1": 0.575,
+    "chip_top3": 0.877,
+    "fast_path": 0.229,
+    "fast_path_top1": 0.754,
+    "first_action_real": 0.538,
+    "recorded_fixed": 0.89,
+    "real_fixed": 0.827,
+    "false_credit": 0.063,
+    "escalated": 0.11,
+    "came_back": 0.04,
+    "mean_actions": 1.65,
+    "mean_minutes": 27.5
+   },
+   "truncated": {
+    "n": 49,
+    "chip_top1": 0.388,
+    "chip_top3": 0.837,
+    "fast_path": 0.082,
+    "fast_path_top1": 0.75,
+    "first_action_real": 0.367,
+    "recorded_fixed": 0.898,
+    "real_fixed": 0.837,
+    "false_credit": 0.061,
+    "escalated": 0.102,
+    "came_back": 0.061,
+    "mean_actions": 1.92,
+    "mean_minutes": 31.7
+   }
+  },
+  "segment_by_week": {
+   "batch": {
+    "week 2": {
+     "n": 37,
+     "chip_top1": 0.865,
+     "chip_top3": 1.0,
+     "fast_path": 0.027,
+     "fast_path_top1": 0.0,
+     "first_action_real": 0.676,
+     "recorded_fixed": 1.0,
+     "real_fixed": 0.919,
+     "false_credit": 0.081,
+     "escalated": 0.0,
+     "came_back": 0.081,
+     "mean_actions": 1.41,
+     "mean_minutes": 17.6
+    },
+    "week 3": {
+     "n": 2,
+     "chip_top1": 0.0,
+     "chip_top3": 0.5,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 0.5,
+     "real_fixed": 0.5,
+     "false_credit": 0.0,
+     "escalated": 0.5,
+     "came_back": 0.0,
+     "mean_actions": 2.5,
+     "mean_minutes": 21.5
+    }
+   },
+   "new_firmware": {
+    "week 3": {
+     "n": 61,
+     "chip_top1": 0.459,
+     "chip_top3": 0.869,
+     "fast_path": 0.246,
+     "fast_path_top1": 0.6,
+     "first_action_real": 0.426,
+     "recorded_fixed": 0.787,
+     "real_fixed": 0.77,
+     "false_credit": 0.016,
+     "escalated": 0.213,
+     "came_back": 0.016,
+     "mean_actions": 1.89,
+     "mean_minutes": 33.4
+    },
+    "week 4": {
+     "n": 73,
+     "chip_top1": 0.575,
+     "chip_top3": 0.932,
+     "fast_path": 0.274,
+     "fast_path_top1": 0.7,
+     "first_action_real": 0.575,
+     "recorded_fixed": 0.904,
+     "real_fixed": 0.849,
+     "false_credit": 0.055,
+     "escalated": 0.096,
+     "came_back": 0.014,
+     "mean_actions": 1.58,
+     "mean_minutes": 29.0
+    }
+   },
+   "new_code": {
+    "week 3": {
+     "n": 1,
+     "chip_top1": 0.0,
+     "chip_top3": 1.0,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 1.0,
+     "real_fixed": 1.0,
+     "false_credit": 0.0,
+     "escalated": 0.0,
+     "came_back": 0.0,
+     "mean_actions": 2,
+     "mean_minutes": 29.4
+    },
+    "week 4": {
+     "n": 12,
+     "chip_top1": 0.0,
+     "chip_top3": 0.583,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 0.75,
+     "real_fixed": 0.5,
+     "false_credit": 0.25,
+     "escalated": 0.25,
+     "came_back": 0.083,
+     "mean_actions": 2.42,
+     "mean_minutes": 40.8
+    }
+   }
+  }
+ },
+ "retrains": [
+  {
+   "day": -1,
+   "promoted": true,
+   "val_top1": {
+    "new": 0.6260162601626016,
+    "live": null
+   },
+   "cases": {
+    "train": 743,
+    "val": 159,
+    "test": 159
+   }
+  },
+  {
+   "day": 7,
+   "promoted": true,
+   "val_top1": {
+    "new": 0.6346863468634686,
+    "live": 0.5166051660516605
+   },
+   "cases": {
+    "train": 926,
+    "val": 199,
+    "test": 198
+   }
+  },
+  {
+   "day": 14,
+   "promoted": true,
+   "val_top1": {
+    "new": 0.6342182890855457,
+    "live": 0.6047197640117994
+   },
+   "cases": {
+    "train": 1172,
+    "val": 251,
+    "test": 251
+   }
+  },
+  {
+   "day": 21,
+   "promoted": true,
+   "val_top1": {
+    "new": 0.6914893617021277,
+    "live": 0.6063829787234043
+   },
+   "cases": {
+    "train": 1359,
+    "val": 292,
+    "test": 291
+   }
+  }
+ ]
+}
