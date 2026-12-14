@@ -166,8 +166,12 @@ def cmd_simulate(args) -> None:
     if args.url:
         report = run_http(args.url, args.api_key or os.environ.get("CHIP_API_KEY", ""), args.world, args.days,
                           args.per_day, args.seed)
+        print(format_report(report))
         out = Path(args.report or "sim_report_http.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=1), encoding="utf-8")
+        print(f"\n[simulate] full report with every case: {out}")
+        return
     else:
         if not args.data_dir:
             raise ValueError("give --data-dir (a new, empty directory) for an in-process run, or --url")
