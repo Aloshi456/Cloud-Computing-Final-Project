@@ -40,7 +40,11 @@
 | python/precomputed | 100K | 7.38 ✓ |  |  |  |
 | spark/encoder | 600 | 85.18 ✓ | 54.89 ✓ | 44.89 ✓ | 50.20 ✓ |
 | spark/encoder | 10K | 1279.45 ✓ | 691.00 ✓ | 444.60 ✓ | 340.56 ✓ |
-| spark/encoder | 100K |  |  | 3913.99 |  |
+| spark/encoder | 100K |  |  | 3913.99 ✓† |  |
 | spark/precomputed | 600 | 6.32 ✓ | 8.10 ✓ | 12.98 ✓ | 25.40 ✓ |
 | spark/precomputed | 10K | 6.12 ✓ | 8.60 ✓ | 13.24 ✓ | 25.08 ✓ |
 | spark/precomputed | 100K | 10.35 ✓ | 10.98 ✓ | 14.86 ✓ | 26.03 ✓ |
+
+† No single-node encoder reference exists at this size (about 1 h on CPU). At 10K the CPU-encoder and GPU-precomputed references agree, so the precomputed one is used:
+
+* spark/encoder, 100K cases, 4w: checked afterwards against knn_local_precomputed (encoder_100k_check.json)
