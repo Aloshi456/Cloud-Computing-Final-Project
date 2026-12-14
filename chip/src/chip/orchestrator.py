@@ -194,22 +194,24 @@ class Orchestrator:
     # ------------------------------------------------------------------ feedback loop
     def record_outcome(self, case_id: str, action_id: str, outcome: str, source: str | None = None,
                        time_min: float | None = None, parts: str | None = None,
-                       retest_result: str | None = None) -> dict:
-        """One button press = one row.  ``source`` defaults to whoever proposed the action last."""
+                       retest_result: str | None = None, at: str | None = None) -> dict:
+        """One button press = one row.  ``source`` defaults to whoever proposed the action last.
+
+        ``at`` overrides the recorded time (simulations replay their own clock)."""
         if source is None:
             last = self.store.last_triage(case_id) or {}
             proposed = {a["action_id"]: a["source"] for a in last.get("actions", [])}
             source = proposed.get(action_id, "technician")
-        row = self.store.record_action(case_id, action_id, source, outcome, retest_result, time_min, parts)
+        row = self.store.record_action(case_id, action_id, source, outcome, retest_result, time_min, parts, at)
         if outcome == "fixed":
             self.service.refresh_case(case_id)
             return {"recorded": row, "case_closed": True, "next": None}
         return {"recorded": row, "case_closed": False, "next": self.triage(case_id)}
 
-    def escalate(self, case_id: str) -> dict:
+    def escalate(self, case_id: str, at: str | None = None) -> dict:
         """Close the case as escalated and return a pre-filled ticket.  Nothing is sent to Jira."""
         case = self.store.get_case(case_id)
-        self.store.escalate(case_id)
+        self.store.escalate(case_id, at=at)
         self.service.refresh_case(case_id)
         names = self.service.names
         tried = [f"{i}. {names.get(a['action_id'], a['action_id'])} ({a['action_id']}, proposed by "
