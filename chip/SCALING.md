@@ -36,6 +36,39 @@ That puts a ceiling on efficiency at w = 8, apart from any limit in the framewor
 Laptop, driver 572.42) crashed Windows five times with bugcheck 0x113
 (VIDEO_DXGKRNL_FATAL_ERROR, NVIDIA), each time after 1.5 to 11 minutes of sustained CUDA load.
 The 100K precompute (4.5 min) had already finished without a crash.
+
+## How the GPU baseline (`python/gpu`) is measured
+
+The `python/gpu` rows for Job B stand for "one machine with a GPU, no Spark". They are not
+one timed run. Each one is the sum of two separate measurements:
+
+1. **Embedding (GPU):** `python -m chip.scale.precompute data_scale/<n>/export`, in the repo venv
+   with CUDA torch. `LocalEncoder` picks `cuda` when it is available. It runs bge-base-en-v1.5
+   with batch 128, in chunks of 32,768 cases. The model load and the encoding are timed apart
+   (`perf_counter`) and saved in `export/embeddings.json`.
+2. **k-NN (CPU):** `run_scaling local-b --mode precomputed` loads those embeddings, applies the
+   state head and runs the top-k search on the CPU.
+
+`local_b` in `run_scaling.py` records `python/gpu` = model load + GPU encode time (from
+`embeddings.json`) + that run's k-NN time.
+
+| cases | model load | GPU encode | k-NN (CPU) | total |
+|---|---:|---:|---:|---:|
+| 10K | 4.9 s | 25.1 s | ~0.7 s | 30.8 s |
+| 100K | 5.0 s | 263.2 s | ~7.4 s | 275.6 s |
+
+For comparison at 10K: encoding on the CPU in one process (`python/encoder`) takes 384.7 s,
+and the Spark encoder at 8 workers takes 340.6 s.
+
+Caveats:
+
+* **The GPU encode was measured once per size.** The three reps in `scaling.csv` repeat only the
+  k-NN step and reuse the same encode time, so they show no variance in GPU time.
+* **The output was checked:** at 10K, the neighbours from the GPU embeddings match the CPU encoder
+  reference under the 1e-5 tie rule (see `scale_results/encoder_100k_check.json`).
+* **No 1M GPU run** (see Sizes above). The GPU is a laptop RTX 4070 in the same single machine as
+  the rest of the study.
+
 ## Correctness rules
 
 * **Job A** uses the same per-case rule as `Ranker.score`: an action counts once per case,
