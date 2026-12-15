@@ -162,9 +162,14 @@ def cmd_simulate(args) -> None:
     import os
     from pathlib import Path
 
-    from .simulate import format_report, run_http, run_local
+    from dataclasses import replace
+
+    from .simulate import format_report, run_http, run_local, world_config
+    world = world_config(args.world)
+    if args.engineer_resolves is not None:
+        world = replace(world, p_engineer_resolves=args.engineer_resolves)
     if args.url:
-        report = run_http(args.url, args.api_key or os.environ.get("CHIP_API_KEY", ""), args.world, args.days,
+        report = run_http(args.url, args.api_key or os.environ.get("CHIP_API_KEY", ""), world, args.days,
                           args.per_day, args.seed)
         print(format_report(report))
         out = Path(args.report or "sim_report_http.json")
@@ -179,7 +184,7 @@ def cmd_simulate(args) -> None:
         if args.encoder:
             kw["encoder_backend"] = args.encoder
         settings = Settings(**kw)
-        report = run_local(settings, args.world, args.days, args.history_days, args.per_day,
+        report = run_local(settings, world, args.days, args.history_days, args.per_day,
                            args.retrain_every or None, args.epochs, args.seed)
         out = settings.data_dir / "sim_report.json"
     print(format_report(report))
@@ -226,6 +231,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--encoder", choices=["local", "hash", "openai"], help="default: CHIP_ENCODER")
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--engineer-resolves", type=float, default=None, metavar="P",
+                   help="share of escalated cases an engineer later resolves (default: the world's; 0 = never)")
     p.add_argument("--report", help="where --url runs write their JSON report")
     p.set_defaults(fn=cmd_simulate)
     args = ap.parse_args(argv)

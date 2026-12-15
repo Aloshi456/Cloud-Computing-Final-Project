@@ -208,6 +208,13 @@ class Orchestrator:
             return {"recorded": row, "case_closed": True, "next": None}
         return {"recorded": row, "case_closed": False, "next": self.triage(case_id)}
 
+    def resolve_escalation(self, case_id: str, action_id: str, time_min: float | None = None,
+                           parts: str | None = None, at: str | None = None) -> dict:
+        """An engineer found the fix for an escalated case: record it so CHIP can learn from it."""
+        row = self.store.resolve_escalation(case_id, action_id, time_min, parts, at)
+        self.service.refresh_case(case_id)
+        return {"recorded": row, "final_disposition": "escalated", "fix": action_id}
+
     def escalate(self, case_id: str, at: str | None = None) -> dict:
         """Close the case as escalated and return a pre-filled ticket.  Nothing is sent to Jira."""
         case = self.store.get_case(case_id)

@@ -79,6 +79,13 @@ def build_server(rt: Runtime, **kwargs: Any) -> MCPServer:
         return rt.orchestrator.escalate(case_id)
 
     @mcp.tool()
+    def resolve_escalation(case_id: str, action_id: str, time_min: float | None = None,
+                           parts: str | None = None) -> dict:
+        """Record the fix an engineer found for an escalated case, so the next retrain can learn
+        from it. The case stays escalated; this adds one row with source 'engineer'."""
+        return rt.orchestrator.resolve_escalation(case_id, action_id, time_min=time_min, parts=parts)
+
+    @mcp.tool()
     def get_case(case_id: str) -> dict:
         """A case with its full action history."""
         return rt.store.get_case(case_id)

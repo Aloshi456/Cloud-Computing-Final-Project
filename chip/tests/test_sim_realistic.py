@@ -23,9 +23,11 @@ from chip.api import create_app
 from chip.config import Settings
 from chip.encoder import HashEncoder
 from chip.runtime import build_runtime
-from chip.simulate import SIM_START, DirectBench, LocalBench, format_report, run_days, run_http, run_local
+from chip.simulate import (SIM_START, DirectBench, HttpBench, LocalBench, format_report, run_days, run_http,
+                           run_local)
 from chip.store import CaseStore
 from chip.synth import ACTIONS, generate, taxonomy
+from chip.train import queries
 from chip.world import (NEW_FAMILY, NEW_FIRMWARE, TEMPORARY_FIX, BatchEvent, WorldConfig, new_failure, retest,
                         taxonomy_ok)
 
@@ -48,7 +50,9 @@ def _closed_and_consistent(store: CaseStore, records) -> None:
     for r in records:
         c = cases[r.case_id]
         assert (c["final_disposition"] == "fixed") == r.recorded_fixed, r
-        assert len(c["attempts"]) == r.attempts, r
+        bench_rows = [a for a in c["attempts"] if a["source"] != "engineer"]
+        assert len(bench_rows) == r.attempts, r
+        assert (len(bench_rows) < len(c["attempts"])) == r.engineer_resolved, r
 
 
 # ---------------------------------------------------------------------------- the world itself
@@ -196,6 +200,33 @@ def test_messy_logs_and_mislabels_keep_the_store_consistent(tmp_path):
 
 
 # ---------------------------------------------------------------------------- the whole loop
+def test_engineers_resolve_escalations_and_the_fix_reaches_training(tmp_path):
+    cfg = replace(WorldConfig(), p_engineer_resolves=1.0, engineer_days=(0.05, 0.2))
+    store = _store(tmp_path)
+    records = run_days(DirectBench(store), cfg, random.Random(4), 0, 6, **QUIET)
+    _closed_and_consistent(store, records)
+    escalated = [r for r in records if r.escalated]
+    resolved = [r for r in escalated if r.engineer_resolved]
+    assert len(escalated) >= 3, "the world should escalate a few cases in six days"
+    # only an escalation in the last hours of the run can still be waiting for its engineer
+    assert len(resolved) >= len(escalated) - 2
+    cases = {c["case_id"]: c for c in store.cases(closed_only=True)}
+    for r in resolved:
+        c = cases[r.case_id]
+        eng = c["attempts"][-1]
+        assert c["final_disposition"] == "escalated"
+        assert (eng["source"], eng["outcome"], eng["action_id"]) == ("engineer", "fixed", r.true_fix)
+    learned = {q["case"]["case_id"]: q["fix"] for q in queries(list(cases.values()))}
+    assert all(learned[r.case_id] == r.true_fix for r in resolved), "resolved escalations must become training data"
+    assert store.counts()["escalated_resolved"] == len(resolved)
+
+    # Engineers draw from their own random stream: switching them off leaves the failures unchanged.
+    off = run_days(DirectBench(_store(tmp_path / "off")), replace(cfg, p_engineer_resolves=0.0),
+                   random.Random(4), 0, 6, **QUIET)
+    assert [(r.day, r.family, r.true_fix) for r in off] == [(r.day, r.family, r.true_fix) for r in records]
+    assert not any(r.engineer_resolved for r in off)
+
+
 def test_closed_loop_with_retraining_writes_a_full_report(tmp_path):
     settings = Settings(data_dir=tmp_path, encoder_backend="hash")
     report = run_local(settings, "realistic", days=6, history_days=6, cases_per_day=15, retrain_every=3,
@@ -223,4 +254,19 @@ def test_the_same_loop_drives_chip_over_rest(tmp_path):
     assert {"/v1/cases", "/v1/triage", "/v1/outcome"} <= set(report["latency"])
     assert rt.store.counts()["open"] == 0
     assert rt.store.counts()["cases"] == 120 + len(report["cases"])
+
+    # an engineer's fix for an escalated case goes in over REST as well
+    with TestClient(create_app(rt)) as client:
+        bench = HttpBench("http://testserver", "sim-key", session=client)
+        failure = new_failure(random.Random(5), WorldConfig.simple(), 0, SIM_START)
+        failure.pop("_truth")
+        cid = bench.open(failure)
+        bench.escalate(cid, SIM_START)
+        bench.resolve(cid, "A-017", SIM_START)
+        case = client.get(f"/v1/cases/{cid}", headers={"authorization": "Bearer sim-key"}).json()
+        assert case["final_disposition"] == "escalated"
+        assert case["attempts"][-1]["source"] == "engineer" and case["attempts"][-1]["action_id"] == "A-017"
+        again = client.post("/v1/resolve", json={"case_id": cid, "action_id": "A-017"},
+                            headers={"authorization": "Bearer sim-key"})
+        assert again.status_code == 422, "a case is resolved only once"
     print(f"\n[sim 3 api] {len(report['cases'])} cases over REST; latency {report['latency']}")

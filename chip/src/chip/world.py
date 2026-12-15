@@ -82,12 +82,15 @@ class WorldConfig:
     p_new_firmware: float = 0.3          # share of units on 5.1 after it ships
     new_code_day: float | None = 20      # PCIE_AER_STORM appears
     p_new_code: float = 0.04             # share of failures with the new code after that
+    p_engineer_resolves: float = 0.8     # an engineer finds the true fix for an escalated case...
+    engineer_days: tuple[float, float] = (0.5, 3.0)  # ...this many days after the escalation
 
     @classmethod
     def simple(cls, **kw) -> "WorldConfig":
         """synth.py's world: every realistic effect off, technicians always follow CHIP."""
         base = cls(p_intermittent=0, p_temporary=0, p_second_fault=0, p_return=0, p_follow_chip=1.0,
-                   p_mislabel=0, p_truncated=0, log_v2_day=None, batch=None, drift_day=None, new_code_day=None)
+                   p_mislabel=0, p_truncated=0, log_v2_day=None, batch=None, drift_day=None, new_code_day=None,
+                   p_engineer_resolves=0)
         return replace(base, **kw)
 
 

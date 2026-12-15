@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-SOURCES = ("technician", "clm", "llm")
+SOURCES = ("technician", "clm", "llm", "engineer")   # engineer: resolved an escalated case
 OUTCOMES = ("fixed", "not_fixed")
 VIEW_COLUMNS = ("case_id", "serial", "platform", "firmware", "test_stage", "failure_code", "log_text",
                 "action_seq", "action_id", "source", "outcome", "retest_result", "time_min", "parts",
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS case_actions (
     case_id TEXT NOT NULL REFERENCES cases(case_id),
     action_seq INTEGER NOT NULL,
     action_id TEXT NOT NULL,
-    source TEXT NOT NULL,             -- who proposed it: technician / clm / llm
+    source TEXT NOT NULL,             -- who proposed it: technician / clm / llm / engineer
     outcome TEXT NOT NULL,            -- fixed / not_fixed
     retest_result TEXT, time_min REAL, parts TEXT, recorded_at TEXT,
     PRIMARY KEY (case_id, action_seq)
@@ -158,6 +158,8 @@ class CaseStore:
         """Write one attempted action.  ``fixed`` closes the case."""
         if source not in SOURCES:
             raise ValueError(f"source must be one of {SOURCES}, got {source!r}")
+        if source == "engineer":
+            raise ValueError("an engineer's fix is recorded with resolve_escalation, on an escalated case")
         if outcome not in OUTCOMES:
             raise ValueError(f"outcome must be one of {OUTCOMES}, got {outcome!r}")
         at = at or now_iso()
@@ -191,6 +193,35 @@ class CaseStore:
             self._commit()
             if cur.rowcount == 0:
                 raise ValueError(f"case {case_id} is unknown or already closed")
+
+    def resolve_escalation(self, case_id: str, action_id: str, time_min: float | None = None,
+                           parts: str | None = None, at: str | None = None) -> dict:
+        """Record the fix an engineer found for an escalated case.
+
+        It is one more action row (source ``engineer``, outcome ``fixed``).  The case stays
+        ``escalated``, since the bench did not fix it, but now has a known fix, so training
+        and the neighbour index can learn from it.  A case is resolved at most once."""
+        at = at or now_iso()
+        with self._lock:
+            case = self._db.execute("SELECT final_disposition FROM cases WHERE case_id=?", (case_id,)).fetchone()
+            if case is None:
+                raise KeyError(f"unknown case {case_id!r}")
+            if case["final_disposition"] != "escalated":
+                raise ValueError(f"case {case_id} is not escalated ({case['final_disposition'] or 'open'})")
+            if self._db.execute("SELECT 1 FROM case_actions WHERE case_id=? AND outcome='fixed'",
+                                (case_id,)).fetchone():
+                raise ValueError(f"case {case_id} is already resolved")
+            if self._db.execute("SELECT 1 FROM actions WHERE action_id=?", (action_id,)).fetchone() is None:
+                raise ValueError(f"{action_id!r} is not in the action taxonomy")
+            seq = self._db.execute("SELECT COALESCE(MAX(action_seq), 0) + 1 FROM case_actions WHERE case_id=?",
+                                   (case_id,)).fetchone()[0]
+            self._db.execute(
+                "INSERT INTO case_actions(case_id, action_seq, action_id, source, outcome, retest_result,"
+                " time_min, parts, recorded_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                (case_id, seq, action_id, "engineer", "fixed", "pass", time_min, parts, at))
+            self._commit()
+        return {"case_id": case_id, "action_seq": seq, "action_id": action_id, "source": "engineer",
+                "outcome": "fixed"}
 
     def get_case(self, case_id: str) -> dict:
         rows = self._all("SELECT * FROM cases WHERE case_id=?", (case_id,))
@@ -230,6 +261,8 @@ class CaseStore:
                     "open": one("SELECT COUNT(*) FROM cases WHERE final_disposition IS NULL"),
                     "fixed": one("SELECT COUNT(*) FROM cases WHERE final_disposition='fixed'"),
                     "escalated": one("SELECT COUNT(*) FROM cases WHERE final_disposition='escalated'"),
+                    "escalated_resolved": one("SELECT COUNT(DISTINCT case_id) FROM case_actions "
+                                              "WHERE source='engineer' AND outcome='fixed'"),
                     "action_rows": one("SELECT COUNT(*) FROM case_actions"),
                     "actions": one("SELECT COUNT(*) FROM actions"),
                     "sop_chunks": one("SELECT COUNT(*) FROM sop_chunks")}

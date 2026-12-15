@@ -106,6 +106,31 @@ CHIP's suggestions differ, because the technicians follow them, so the case coun
 V2 cases are no longer stuck behind the review step, and the week-4 drop mostly goes away. The new failure code is
 still unlearned: 0% on 13 cases.
 
+## Learning from escalations
+
+An engineer's fix for an escalated case can now be recorded (`POST /v1/resolve`). It becomes one row with source
+`engineer`. The case stays escalated, and the fix becomes training data and shows up in the neighbour index.
+The simulation has engineers resolve 80% of escalations 0.5–3 days later. `--engineer-resolves 0` turns this off.
+
+`engineer_resolution_ab.json` covers 28-day laptop runs with engineers on and off. The world is otherwise identical: the
+engineers use their own random stream. To give the weekly retrains time to learn it, the new failure code starts on
+day 7 and makes up 15% of failures in these runs.
+
+| | Seed 1 on | Seed 1 off | Seed 2 on | Seed 2 off |
+|---|---|---|---|---|
+| All cases: CHIP top-1 | 58.0% | 55.5% | 59.6% | 58.4% |
+| All cases: escalated | 7.8% | 9.2% | 6.1% | 7.5% |
+| All cases: really fixed | 86.3% | 85.5% | 88.3% | 85.9% |
+| New code: CHIP top-1 | 24% (106) | 14% (102) | 30% (108) | 41% (98) |
+| New code: top-1 by week 2 → 4 | 34 → 19% | 21 → 8% | 20 → 39% | 39 → 41% |
+
+- **Small but consistent gains overall.** With engineers on, both seeds show fewer escalations, more units really fixed
+  and slightly better top-1.
+- **No net gain on the new failure code.** Pooled over both seeds, it's 27% with engineers on and 27% off. The two seeds
+  point in opposite directions. Most new-code cases end fixed on the bench, so labels were never the bottleneck. The new
+  code has three causes (A-073, A-052, A-072, weighted 3:2:1), and choosing among them takes reading the symptoms.
+  Getting that right is a ranking problem. Learning from escalations doesn't address it.
+
 ## Latency on Azure
 
 | Endpoint | p50, before | p95, before | p50, after | p95, after |

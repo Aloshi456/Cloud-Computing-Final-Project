@@ -9,7 +9,9 @@ recorded and what really happened (false credit, units that come back, escalatio
               written straight to the store; then CHIP's heads are trained on them
     loop      each simulated day: failures arrive over two shifts, each is triaged by CHIP
               and worked by a technician; falsely fixed units come back days later; every
-              ``retrain_every`` days the heads are retrained and promoted only if no worse
+              ``retrain_every`` days the heads are retrained and promoted only if no worse;
+              most escalated cases are resolved by an engineer a few days later, and that
+              fix is recorded so the next retrain can learn from it
     report    week by week and by segment (bad batch, new firmware, new failure code,
               returns, messy logs)
 
@@ -61,6 +63,9 @@ class DirectBench:
     def escalate(self, case_id: str, at: datetime) -> None:
         self.store.escalate(case_id, at=_iso(at))
 
+    def resolve(self, case_id: str, action_id: str, at: datetime) -> None:
+        self.store.resolve_escalation(case_id, action_id, parts=ACTIONS[action_id][3], at=_iso(at))
+
 
 class LocalBench:
     """CHIP in this process: the orchestrator over a runtime's store."""
@@ -82,6 +87,9 @@ class LocalBench:
 
     def escalate(self, case_id: str, at: datetime) -> None:
         self.rt.orchestrator.escalate(case_id, at=_iso(at))
+
+    def resolve(self, case_id: str, action_id: str, at: datetime) -> None:
+        self.rt.orchestrator.resolve_escalation(case_id, action_id, parts=ACTIONS[action_id][3], at=_iso(at))
 
 
 class HttpBench:
@@ -139,6 +147,9 @@ class HttpBench:
     def escalate(self, case_id: str, at: datetime) -> None:
         self._post("/v1/escalate", {"case_id": case_id})
 
+    def resolve(self, case_id: str, action_id: str, at: datetime) -> None:
+        self._post("/v1/resolve", {"case_id": case_id, "action_id": action_id, "parts": ACTIONS[action_id][3]})
+
     def latency_report(self) -> dict:
         def q(xs, f):
             xs = sorted(xs)
@@ -168,6 +179,7 @@ class CaseRecord:
     escalated: bool = False
     minutes: float = 0.0
     came_back: bool = False            # a later case for the same unit arrived
+    engineer_resolved: bool = False    # escalated, then an engineer recorded the true fix
 
 
 def work_case(bench, rng: random.Random, cfg: WorldConfig, truth: Truth, case_id: str, day: int,
@@ -235,6 +247,8 @@ def run_days(bench, cfg: WorldConfig, rng: random.Random, first_day: int, last_d
     queue: list[_Event] = []
     seq = 0
     records: dict[str, CaseRecord] = {}
+    # Engineers draw from their own stream, so switching them on or off leaves the failures unchanged.
+    eng_rng = random.Random(f"engineer {rng.random()!r}")
 
     def push(at: datetime, kw: dict, origin: str | None = None) -> None:
         nonlocal seq
@@ -253,6 +267,11 @@ def run_days(bench, cfg: WorldConfig, rng: random.Random, first_day: int, last_d
         n_today = 0
         while queue and queue[0].at < day_end:
             ev = heapq.heappop(queue)
+            if "_resolve" in ev.kw:                        # an engineer closes out an escalation
+                cid, fix = ev.kw["_resolve"]
+                bench.resolve(cid, fix, ev.at)
+                records[cid].engineer_resolved = True
+                continue
             f = new_failure(rng, cfg, day, ev.at, **ev.kw)
             truth: Truth = f.pop("_truth")
             cid = bench.open(f)
@@ -261,6 +280,9 @@ def run_days(bench, cfg: WorldConfig, rng: random.Random, first_day: int, last_d
             rec, verdict, closed = work_case(bench, rng, cfg, truth, cid, day, ev.at)
             records[cid] = rec
             n_today += 1
+            if rec.escalated and eng_rng.random() < cfg.p_engineer_resolves:
+                push(closed + timedelta(days=eng_rng.uniform(*cfg.engineer_days)),
+                     {"_resolve": (cid, truth.fix)})
             unit = {"platform": f["platform"], "firmware": f["firmware"], "serial": f["serial"]}
             if verdict == "real" and truth.second:
                 code, fix = truth.second
@@ -292,6 +314,7 @@ def _metrics(recs: list[CaseRecord]) -> dict:
         "real_fixed": rate(recs, lambda r: r.real_fixed),
         "false_credit": rate(recs, lambda r: r.recorded_fixed and not r.real_fixed),
         "escalated": rate(recs, lambda r: r.escalated),
+        "engineer_resolved": rate(recs, lambda r: r.engineer_resolved),
         "came_back": rate(recs, lambda r: r.came_back),
         "mean_actions": round(mean(r.attempts for r in recs), 2),
         "mean_minutes": round(mean(r.minutes for r in recs), 1),
@@ -366,6 +389,16 @@ def world_config(name: str | WorldConfig) -> WorldConfig:
     raise ValueError(f"unknown world {name!r}; expected realistic or simple")
 
 
+def world_label(cfg: WorldConfig) -> str:
+    """'realistic', 'simple', or the nearer one with what differs, e.g. 'realistic, p_engineer_resolves=0'."""
+    best = None
+    for name, base in (("realistic", WorldConfig()), ("simple", WorldConfig.simple())):
+        diff = [f"{k}={v}" for k, v in asdict(cfg).items() if v != asdict(base)[k] and k != "cases_per_day"]
+        if best is None or len(diff) < len(best[1]):
+            best = (name, diff)
+    return ", ".join([best[0], *best[1]])
+
+
 def run_local(settings, world: str | WorldConfig = "realistic", days: int = 28, history_days: int = 30,
               cases_per_day: float = 40, retrain_every: int | None = 7, epochs: int = 60, seed: int = 1,
               encoder=None, log=print) -> dict:
@@ -416,7 +449,7 @@ def run_local(settings, world: str | WorldConfig = "realistic", days: int = 28, 
             rt._loaded = rt._seen = model_signature(settings)
 
     records = run_days(bench, cfg, rng, 0, days, on_day_end=day_end, log=log)
-    report = {"world": world if isinstance(world, str) else "custom", "seed": seed, "days": days,
+    report = {"world": world_label(world_config(world)), "seed": seed, "days": days,
               "start": SIM_START.date().isoformat(),
               "bench": "local", "config": asdict(cfg), "history_cases": len(history),
               "summary": summarize(records), "retrains": retrains,
@@ -435,7 +468,7 @@ def run_http(url: str, api_key: str = "", world: str | WorldConfig = "realistic"
     records = run_days(bench, cfg, random.Random(seed), 0, days,
                        on_day_end=lambda d, n: log(f"[simulate] day {d + 1}/{days}: {n} cases "
                                                    f"({time.time() - t0:.0f} s)"), log=log)
-    return {"world": world if isinstance(world, str) else "custom", "seed": seed, "days": days,
+    return {"world": world_label(world_config(world)), "seed": seed, "days": days,
             "start": "server clock", "bench": url,
             "config": asdict(cfg), "summary": summarize(records), "latency": bench.latency_report(),
             "cases": [asdict(r) for r in records]}
