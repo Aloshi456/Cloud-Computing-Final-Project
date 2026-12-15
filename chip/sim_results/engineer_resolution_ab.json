@@ -1,0 +1,1573 @@
+{
+ "note": "28-day laptop runs, bge encoder, weekly retrain; engineers resolving escalations on (0.8) vs off (0)",
+ "runs": {
+  "early_s1_on": {
+   "world": "realistic, new_code_day=7, p_new_code=0.15",
+   "seed": 1,
+   "overall": {
+    "n": 1030,
+    "chip_top1": 0.58,
+    "chip_top3": 0.896,
+    "fast_path": 0.252,
+    "fast_path_top1": 0.831,
+    "first_action_real": 0.551,
+    "recorded_fixed": 0.922,
+    "real_fixed": 0.863,
+    "false_credit": 0.059,
+    "escalated": 0.078,
+    "engineer_resolved": 0.054,
+    "came_back": 0.045,
+    "mean_actions": 1.6,
+    "mean_minutes": 28.4
+   },
+   "by_week": {
+    "week 1": {
+     "n": 266,
+     "chip_top1": 0.617,
+     "chip_top3": 0.94,
+     "fast_path": 0.323,
+     "fast_path_top1": 0.802,
+     "first_action_real": 0.568,
+     "recorded_fixed": 0.959,
+     "real_fixed": 0.917,
+     "false_credit": 0.041,
+     "escalated": 0.041,
+     "engineer_resolved": 0.038,
+     "came_back": 0.034,
+     "mean_actions": 1.58,
+     "mean_minutes": 27.3
+    },
+    "week 2": {
+     "n": 282,
+     "chip_top1": 0.571,
+     "chip_top3": 0.879,
+     "fast_path": 0.16,
+     "fast_path_top1": 0.867,
+     "first_action_real": 0.546,
+     "recorded_fixed": 0.926,
+     "real_fixed": 0.844,
+     "false_credit": 0.082,
+     "escalated": 0.074,
+     "engineer_resolved": 0.057,
+     "came_back": 0.067,
+     "mean_actions": 1.56,
+     "mean_minutes": 26.0
+    },
+    "week 3": {
+     "n": 260,
+     "chip_top1": 0.592,
+     "chip_top3": 0.881,
+     "fast_path": 0.246,
+     "fast_path_top1": 0.938,
+     "first_action_real": 0.577,
+     "recorded_fixed": 0.923,
+     "real_fixed": 0.858,
+     "false_credit": 0.065,
+     "escalated": 0.077,
+     "engineer_resolved": 0.054,
+     "came_back": 0.054,
+     "mean_actions": 1.57,
+     "mean_minutes": 27.4
+    },
+    "week 4": {
+     "n": 222,
+     "chip_top1": 0.532,
+     "chip_top3": 0.883,
+     "fast_path": 0.293,
+     "fast_path_top1": 0.738,
+     "first_action_real": 0.509,
+     "recorded_fixed": 0.874,
+     "real_fixed": 0.829,
+     "false_credit": 0.045,
+     "escalated": 0.126,
+     "engineer_resolved": 0.072,
+     "came_back": 0.018,
+     "mean_actions": 1.73,
+     "mean_minutes": 33.8
+    }
+   },
+   "new_code": {
+    "n": 106,
+    "chip_top1": 0.236,
+    "chip_top3": 0.519,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.34,
+    "recorded_fixed": 0.689,
+    "real_fixed": 0.594,
+    "false_credit": 0.094,
+    "escalated": 0.311,
+    "engineer_resolved": 0.236,
+    "came_back": 0.066,
+    "mean_actions": 2.05,
+    "mean_minutes": 51.0
+   },
+   "new_code_by_week": {
+    "week 2": {
+     "n": 38,
+     "chip_top1": 0.342,
+     "chip_top3": 0.5,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.421,
+     "recorded_fixed": 0.711,
+     "real_fixed": 0.605,
+     "false_credit": 0.105,
+     "escalated": 0.289,
+     "engineer_resolved": 0.263,
+     "came_back": 0.105,
+     "mean_actions": 1.92,
+     "mean_minutes": 47.5
+    },
+    "week 3": {
+     "n": 36,
+     "chip_top1": 0.167,
+     "chip_top3": 0.472,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.278,
+     "recorded_fixed": 0.694,
+     "real_fixed": 0.611,
+     "false_credit": 0.083,
+     "escalated": 0.306,
+     "engineer_resolved": 0.222,
+     "came_back": 0.056,
+     "mean_actions": 2.11,
+     "mean_minutes": 52.0
+    },
+    "week 4": {
+     "n": 32,
+     "chip_top1": 0.188,
+     "chip_top3": 0.594,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.312,
+     "recorded_fixed": 0.656,
+     "real_fixed": 0.562,
+     "false_credit": 0.094,
+     "escalated": 0.344,
+     "engineer_resolved": 0.219,
+     "came_back": 0.031,
+     "mean_actions": 2.12,
+     "mean_minutes": 54.1
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6390728476821192,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6358208955223881,
+      "live": 0.5880597014925373
+     },
+     "cases": {
+      "train": 955,
+      "val": 205,
+      "test": 205
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5656565656565656,
+      "live": 0.5050505050505051
+     },
+     "cases": {
+      "train": 1153,
+      "val": 247,
+      "test": 247
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5932584269662922,
+      "live": 0.5393258426966292
+     },
+     "cases": {
+      "train": 1335,
+      "val": 286,
+      "test": 286
+     }
+    }
+   ]
+  },
+  "early_s1_off": {
+   "world": "realistic, new_code_day=7, p_new_code=0.15, p_engineer_resolves=0.0",
+   "seed": 1,
+   "overall": {
+    "n": 1049,
+    "chip_top1": 0.555,
+    "chip_top3": 0.886,
+    "fast_path": 0.217,
+    "fast_path_top1": 0.776,
+    "first_action_real": 0.519,
+    "recorded_fixed": 0.908,
+    "real_fixed": 0.855,
+    "false_credit": 0.053,
+    "escalated": 0.092,
+    "engineer_resolved": 0.0,
+    "came_back": 0.032,
+    "mean_actions": 1.67,
+    "mean_minutes": 28.4
+   },
+   "by_week": {
+    "week 1": {
+     "n": 233,
+     "chip_top1": 0.631,
+     "chip_top3": 0.931,
+     "fast_path": 0.142,
+     "fast_path_top1": 0.909,
+     "first_action_real": 0.588,
+     "recorded_fixed": 0.936,
+     "real_fixed": 0.91,
+     "false_credit": 0.026,
+     "escalated": 0.064,
+     "engineer_resolved": 0.0,
+     "came_back": 0.026,
+     "mean_actions": 1.59,
+     "mean_minutes": 25.0
+    },
+    "week 2": {
+     "n": 291,
+     "chip_top1": 0.505,
+     "chip_top3": 0.873,
+     "fast_path": 0.144,
+     "fast_path_top1": 0.643,
+     "first_action_real": 0.471,
+     "recorded_fixed": 0.897,
+     "real_fixed": 0.832,
+     "false_credit": 0.065,
+     "escalated": 0.103,
+     "engineer_resolved": 0.0,
+     "came_back": 0.041,
+     "mean_actions": 1.72,
+     "mean_minutes": 29.2
+    },
+    "week 3": {
+     "n": 252,
+     "chip_top1": 0.552,
+     "chip_top3": 0.877,
+     "fast_path": 0.357,
+     "fast_path_top1": 0.722,
+     "first_action_real": 0.52,
+     "recorded_fixed": 0.909,
+     "real_fixed": 0.861,
+     "false_credit": 0.048,
+     "escalated": 0.091,
+     "engineer_resolved": 0.0,
+     "came_back": 0.032,
+     "mean_actions": 1.68,
+     "mean_minutes": 29.8
+    },
+    "week 4": {
+     "n": 273,
+     "chip_top1": 0.546,
+     "chip_top3": 0.868,
+     "fast_path": 0.231,
+     "fast_path_top1": 0.873,
+     "first_action_real": 0.509,
+     "recorded_fixed": 0.897,
+     "real_fixed": 0.828,
+     "false_credit": 0.07,
+     "escalated": 0.103,
+     "engineer_resolved": 0.0,
+     "came_back": 0.029,
+     "mean_actions": 1.66,
+     "mean_minutes": 29.1
+    }
+   },
+   "new_code": {
+    "n": 102,
+    "chip_top1": 0.137,
+    "chip_top3": 0.412,
+    "fast_path": 0.029,
+    "fast_path_top1": 0.0,
+    "first_action_real": 0.225,
+    "recorded_fixed": 0.667,
+    "real_fixed": 0.52,
+    "false_credit": 0.147,
+    "escalated": 0.333,
+    "engineer_resolved": 0.0,
+    "came_back": 0.088,
+    "mean_actions": 2.16,
+    "mean_minutes": 47.6
+   },
+   "new_code_by_week": {
+    "week 2": {
+     "n": 34,
+     "chip_top1": 0.206,
+     "chip_top3": 0.441,
+     "fast_path": 0.059,
+     "fast_path_top1": 0.0,
+     "first_action_real": 0.265,
+     "recorded_fixed": 0.588,
+     "real_fixed": 0.441,
+     "false_credit": 0.147,
+     "escalated": 0.412,
+     "engineer_resolved": 0.0,
+     "came_back": 0.088,
+     "mean_actions": 2.12,
+     "mean_minutes": 46.6
+    },
+    "week 3": {
+     "n": 32,
+     "chip_top1": 0.125,
+     "chip_top3": 0.438,
+     "fast_path": 0.031,
+     "fast_path_top1": 0.0,
+     "first_action_real": 0.25,
+     "recorded_fixed": 0.781,
+     "real_fixed": 0.625,
+     "false_credit": 0.156,
+     "escalated": 0.219,
+     "engineer_resolved": 0.0,
+     "came_back": 0.125,
+     "mean_actions": 2.06,
+     "mean_minutes": 54.1
+    },
+    "week 4": {
+     "n": 36,
+     "chip_top1": 0.083,
+     "chip_top3": 0.361,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.167,
+     "recorded_fixed": 0.639,
+     "real_fixed": 0.5,
+     "false_credit": 0.139,
+     "escalated": 0.361,
+     "engineer_resolved": 0.0,
+     "came_back": 0.056,
+     "mean_actions": 2.28,
+     "mean_minutes": 42.9
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6338582677165354,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6346153846153846,
+      "live": 0.6025641025641025
+     },
+     "cases": {
+      "train": 932,
+      "val": 200,
+      "test": 200
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.665625,
+      "live": 0.553125
+     },
+     "cases": {
+      "train": 1136,
+      "val": 244,
+      "test": 243
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6345177664974619,
+      "live": 0.6218274111675127
+     },
+     "cases": {
+      "train": 1312,
+      "val": 282,
+      "test": 281
+     }
+    }
+   ]
+  },
+  "early_s2_on": {
+   "world": "realistic, new_code_day=7, p_new_code=0.15",
+   "seed": 2,
+   "overall": {
+    "n": 1074,
+    "chip_top1": 0.596,
+    "chip_top3": 0.905,
+    "fast_path": 0.202,
+    "fast_path_top1": 0.77,
+    "first_action_real": 0.569,
+    "recorded_fixed": 0.939,
+    "real_fixed": 0.883,
+    "false_credit": 0.057,
+    "escalated": 0.061,
+    "engineer_resolved": 0.047,
+    "came_back": 0.043,
+    "mean_actions": 1.56,
+    "mean_minutes": 27.5
+   },
+   "by_week": {
+    "week 1": {
+     "n": 250,
+     "chip_top1": 0.592,
+     "chip_top3": 0.944,
+     "fast_path": 0.192,
+     "fast_path_top1": 0.771,
+     "first_action_real": 0.564,
+     "recorded_fixed": 0.944,
+     "real_fixed": 0.916,
+     "false_credit": 0.028,
+     "escalated": 0.056,
+     "engineer_resolved": 0.044,
+     "came_back": 0.024,
+     "mean_actions": 1.56,
+     "mean_minutes": 26.5
+    },
+    "week 2": {
+     "n": 306,
+     "chip_top1": 0.559,
+     "chip_top3": 0.869,
+     "fast_path": 0.154,
+     "fast_path_top1": 0.872,
+     "first_action_real": 0.526,
+     "recorded_fixed": 0.915,
+     "real_fixed": 0.85,
+     "false_credit": 0.065,
+     "escalated": 0.085,
+     "engineer_resolved": 0.072,
+     "came_back": 0.056,
+     "mean_actions": 1.63,
+     "mean_minutes": 28.9
+    },
+    "week 3": {
+     "n": 249,
+     "chip_top1": 0.61,
+     "chip_top3": 0.908,
+     "fast_path": 0.169,
+     "fast_path_top1": 0.881,
+     "first_action_real": 0.602,
+     "recorded_fixed": 0.96,
+     "real_fixed": 0.876,
+     "false_credit": 0.084,
+     "escalated": 0.04,
+     "engineer_resolved": 0.032,
+     "came_back": 0.072,
+     "mean_actions": 1.47,
+     "mean_minutes": 25.8
+    },
+    "week 4": {
+     "n": 269,
+     "chip_top1": 0.628,
+     "chip_top3": 0.907,
+     "fast_path": 0.297,
+     "fast_path_top1": 0.65,
+     "first_action_real": 0.591,
+     "recorded_fixed": 0.944,
+     "real_fixed": 0.896,
+     "false_credit": 0.048,
+     "escalated": 0.056,
+     "engineer_resolved": 0.033,
+     "came_back": 0.019,
+     "mean_actions": 1.55,
+     "mean_minutes": 28.3
+    }
+   },
+   "new_code": {
+    "n": 108,
+    "chip_top1": 0.296,
+    "chip_top3": 0.593,
+    "fast_path": 0.065,
+    "fast_path_top1": 0.286,
+    "first_action_real": 0.296,
+    "recorded_fixed": 0.87,
+    "real_fixed": 0.769,
+    "false_credit": 0.102,
+    "escalated": 0.13,
+    "engineer_resolved": 0.083,
+    "came_back": 0.083,
+    "mean_actions": 1.96,
+    "mean_minutes": 40.4
+   },
+   "new_code_by_week": {
+    "week 2": {
+     "n": 41,
+     "chip_top1": 0.195,
+     "chip_top3": 0.415,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.146,
+     "recorded_fixed": 0.707,
+     "real_fixed": 0.561,
+     "false_credit": 0.146,
+     "escalated": 0.293,
+     "engineer_resolved": 0.22,
+     "came_back": 0.146,
+     "mean_actions": 2.29,
+     "mean_minutes": 44.3
+    },
+    "week 3": {
+     "n": 31,
+     "chip_top1": 0.323,
+     "chip_top3": 0.677,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.419,
+     "recorded_fixed": 0.968,
+     "real_fixed": 0.871,
+     "false_credit": 0.097,
+     "escalated": 0.032,
+     "engineer_resolved": 0.0,
+     "came_back": 0.097,
+     "mean_actions": 1.71,
+     "mean_minutes": 37.5
+    },
+    "week 4": {
+     "n": 36,
+     "chip_top1": 0.389,
+     "chip_top3": 0.722,
+     "fast_path": 0.194,
+     "fast_path_top1": 0.286,
+     "first_action_real": 0.361,
+     "recorded_fixed": 0.972,
+     "real_fixed": 0.917,
+     "false_credit": 0.056,
+     "escalated": 0.028,
+     "engineer_resolved": 0.0,
+     "came_back": 0.0,
+     "mean_actions": 1.81,
+     "mean_minutes": 38.6
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6402439024390244,
+      "live": null
+     },
+     "cases": {
+      "train": 830,
+      "val": 178,
+      "test": 178
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.62,
+      "live": 0.5971428571428572
+     },
+     "cases": {
+      "train": 1005,
+      "val": 216,
+      "test": 215
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5574162679425837,
+      "live": 0.5023923444976076
+     },
+     "cases": {
+      "train": 1219,
+      "val": 262,
+      "test": 261
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5414141414141415,
+      "live": 0.4888888888888889
+     },
+     "cases": {
+      "train": 1394,
+      "val": 298,
+      "test": 299
+     }
+    }
+   ]
+  },
+  "early_s2_off": {
+   "world": "realistic, new_code_day=7, p_new_code=0.15, p_engineer_resolves=0.0",
+   "seed": 2,
+   "overall": {
+    "n": 1119,
+    "chip_top1": 0.584,
+    "chip_top3": 0.918,
+    "fast_path": 0.201,
+    "fast_path_top1": 0.858,
+    "first_action_real": 0.55,
+    "recorded_fixed": 0.925,
+    "real_fixed": 0.859,
+    "false_credit": 0.066,
+    "escalated": 0.075,
+    "engineer_resolved": 0.0,
+    "came_back": 0.046,
+    "mean_actions": 1.6,
+    "mean_minutes": 27.4
+   },
+   "by_week": {
+    "week 1": {
+     "n": 283,
+     "chip_top1": 0.601,
+     "chip_top3": 0.926,
+     "fast_path": 0.124,
+     "fast_path_top1": 0.886,
+     "first_action_real": 0.569,
+     "recorded_fixed": 0.936,
+     "real_fixed": 0.883,
+     "false_credit": 0.053,
+     "escalated": 0.064,
+     "engineer_resolved": 0.0,
+     "came_back": 0.049,
+     "mean_actions": 1.55,
+     "mean_minutes": 25.1
+    },
+    "week 2": {
+     "n": 305,
+     "chip_top1": 0.593,
+     "chip_top3": 0.928,
+     "fast_path": 0.213,
+     "fast_path_top1": 0.846,
+     "first_action_real": 0.538,
+     "recorded_fixed": 0.931,
+     "real_fixed": 0.872,
+     "false_credit": 0.059,
+     "escalated": 0.069,
+     "engineer_resolved": 0.0,
+     "came_back": 0.056,
+     "mean_actions": 1.63,
+     "mean_minutes": 29.0
+    },
+    "week 3": {
+     "n": 264,
+     "chip_top1": 0.587,
+     "chip_top3": 0.902,
+     "fast_path": 0.265,
+     "fast_path_top1": 0.9,
+     "first_action_real": 0.572,
+     "recorded_fixed": 0.917,
+     "real_fixed": 0.852,
+     "false_credit": 0.064,
+     "escalated": 0.083,
+     "engineer_resolved": 0.0,
+     "came_back": 0.057,
+     "mean_actions": 1.56,
+     "mean_minutes": 27.5
+    },
+    "week 4": {
+     "n": 267,
+     "chip_top1": 0.551,
+     "chip_top3": 0.914,
+     "fast_path": 0.206,
+     "fast_path_top1": 0.8,
+     "first_action_real": 0.521,
+     "recorded_fixed": 0.914,
+     "real_fixed": 0.824,
+     "false_credit": 0.09,
+     "escalated": 0.086,
+     "engineer_resolved": 0.0,
+     "came_back": 0.022,
+     "mean_actions": 1.65,
+     "mean_minutes": 28.1
+    }
+   },
+   "new_code": {
+    "n": 98,
+    "chip_top1": 0.408,
+    "chip_top3": 0.786,
+    "fast_path": 0.02,
+    "fast_path_top1": 0.5,
+    "first_action_real": 0.367,
+    "recorded_fixed": 0.888,
+    "real_fixed": 0.776,
+    "false_credit": 0.112,
+    "escalated": 0.112,
+    "engineer_resolved": 0.0,
+    "came_back": 0.061,
+    "mean_actions": 1.86,
+    "mean_minutes": 40.8
+   },
+   "new_code_by_week": {
+    "week 2": {
+     "n": 31,
+     "chip_top1": 0.387,
+     "chip_top3": 0.774,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.355,
+     "recorded_fixed": 0.935,
+     "real_fixed": 0.903,
+     "false_credit": 0.032,
+     "escalated": 0.065,
+     "engineer_resolved": 0.0,
+     "came_back": 0.032,
+     "mean_actions": 2.03,
+     "mean_minutes": 46.0
+    },
+    "week 3": {
+     "n": 33,
+     "chip_top1": 0.424,
+     "chip_top3": 0.758,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.394,
+     "recorded_fixed": 0.818,
+     "real_fixed": 0.697,
+     "false_credit": 0.121,
+     "escalated": 0.182,
+     "engineer_resolved": 0.0,
+     "came_back": 0.121,
+     "mean_actions": 1.79,
+     "mean_minutes": 38.7
+    },
+    "week 4": {
+     "n": 34,
+     "chip_top1": 0.412,
+     "chip_top3": 0.824,
+     "fast_path": 0.059,
+     "fast_path_top1": 0.5,
+     "first_action_real": 0.353,
+     "recorded_fixed": 0.912,
+     "real_fixed": 0.735,
+     "false_credit": 0.176,
+     "escalated": 0.088,
+     "engineer_resolved": 0.0,
+     "came_back": 0.029,
+     "mean_actions": 1.76,
+     "mean_minutes": 38.1
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6538461538461539,
+      "live": null
+     },
+     "cases": {
+      "train": 830,
+      "val": 178,
+      "test": 178
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6025236593059937,
+      "live": 0.555205047318612
+     },
+     "cases": {
+      "train": 1028,
+      "val": 221,
+      "test": 220
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6158038147138964,
+      "live": 0.6049046321525886
+     },
+     "cases": {
+      "train": 1242,
+      "val": 266,
+      "test": 266
+     }
+    },
+    {
+     "day": 21,
+     "promoted": false,
+     "val_top1": {
+      "new": 0.596244131455399,
+      "live": 0.6244131455399061
+     },
+     "cases": {
+      "train": 1427,
+      "val": 305,
+      "test": 306
+     }
+    }
+   ]
+  },
+  "default_on": {
+   "world": "realistic",
+   "seed": 1,
+   "overall": {
+    "n": 1074,
+    "chip_top1": 0.588,
+    "chip_top3": 0.928,
+    "fast_path": 0.189,
+    "fast_path_top1": 0.778,
+    "first_action_real": 0.538,
+    "recorded_fixed": 0.944,
+    "real_fixed": 0.885,
+    "false_credit": 0.06,
+    "escalated": 0.056,
+    "engineer_resolved": 0.036,
+    "came_back": 0.046,
+    "mean_actions": 1.61,
+    "mean_minutes": 28.1
+   },
+   "by_week": {
+    "week 1": {
+     "n": 266,
+     "chip_top1": 0.617,
+     "chip_top3": 0.94,
+     "fast_path": 0.323,
+     "fast_path_top1": 0.802,
+     "first_action_real": 0.568,
+     "recorded_fixed": 0.959,
+     "real_fixed": 0.917,
+     "false_credit": 0.041,
+     "escalated": 0.041,
+     "engineer_resolved": 0.038,
+     "came_back": 0.034,
+     "mean_actions": 1.58,
+     "mean_minutes": 27.3
+    },
+    "week 2": {
+     "n": 304,
+     "chip_top1": 0.602,
+     "chip_top3": 0.921,
+     "fast_path": 0.125,
+     "fast_path_top1": 0.789,
+     "first_action_real": 0.52,
+     "recorded_fixed": 0.931,
+     "real_fixed": 0.862,
+     "false_credit": 0.069,
+     "escalated": 0.069,
+     "engineer_resolved": 0.053,
+     "came_back": 0.059,
+     "mean_actions": 1.63,
+     "mean_minutes": 28.1
+    },
+    "week 3": {
+     "n": 251,
+     "chip_top1": 0.598,
+     "chip_top3": 0.956,
+     "fast_path": 0.167,
+     "fast_path_top1": 0.81,
+     "first_action_real": 0.578,
+     "recorded_fixed": 0.976,
+     "real_fixed": 0.916,
+     "false_credit": 0.06,
+     "escalated": 0.024,
+     "engineer_resolved": 0.016,
+     "came_back": 0.052,
+     "mean_actions": 1.57,
+     "mean_minutes": 26.8
+    },
+    "week 4": {
+     "n": 253,
+     "chip_top1": 0.534,
+     "chip_top3": 0.897,
+     "fast_path": 0.146,
+     "fast_path_top1": 0.676,
+     "first_action_real": 0.49,
+     "recorded_fixed": 0.913,
+     "real_fixed": 0.846,
+     "false_credit": 0.067,
+     "escalated": 0.087,
+     "engineer_resolved": 0.036,
+     "came_back": 0.036,
+     "mean_actions": 1.67,
+     "mean_minutes": 30.0
+    }
+   },
+   "new_code": {
+    "n": 7,
+    "chip_top1": 0.0,
+    "chip_top3": 0.0,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.0,
+    "recorded_fixed": 0.571,
+    "real_fixed": 0.429,
+    "false_credit": 0.143,
+    "escalated": 0.429,
+    "engineer_resolved": 0.143,
+    "came_back": 0.143,
+    "mean_actions": 2.71,
+    "mean_minutes": 57.7
+   },
+   "new_code_by_week": {
+    "week 4": {
+     "n": 7,
+     "chip_top1": 0.0,
+     "chip_top3": 0.0,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 0.571,
+     "real_fixed": 0.429,
+     "false_credit": 0.143,
+     "escalated": 0.429,
+     "engineer_resolved": 0.143,
+     "came_back": 0.143,
+     "mean_actions": 2.71,
+     "mean_minutes": 57.7
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6390728476821192,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6358208955223881,
+      "live": 0.5880597014925373
+     },
+     "cases": {
+      "train": 955,
+      "val": 205,
+      "test": 205
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5434782608695652,
+      "live": 0.4855072463768116
+     },
+     "cases": {
+      "train": 1168,
+      "val": 251,
+      "test": 250
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5611814345991561,
+      "live": 0.5358649789029536
+     },
+     "cases": {
+      "train": 1344,
+      "val": 288,
+      "test": 288
+     }
+    }
+   ]
+  },
+  "default_off": {
+   "world": "realistic, p_engineer_resolves=0.0",
+   "seed": 1,
+   "overall": {
+    "n": 1042,
+    "chip_top1": 0.599,
+    "chip_top3": 0.919,
+    "fast_path": 0.169,
+    "fast_path_top1": 0.83,
+    "first_action_real": 0.539,
+    "recorded_fixed": 0.927,
+    "real_fixed": 0.872,
+    "false_credit": 0.055,
+    "escalated": 0.073,
+    "engineer_resolved": 0.0,
+    "came_back": 0.037,
+    "mean_actions": 1.62,
+    "mean_minutes": 25.7
+   },
+   "by_week": {
+    "week 1": {
+     "n": 233,
+     "chip_top1": 0.631,
+     "chip_top3": 0.931,
+     "fast_path": 0.142,
+     "fast_path_top1": 0.909,
+     "first_action_real": 0.588,
+     "recorded_fixed": 0.936,
+     "real_fixed": 0.91,
+     "false_credit": 0.026,
+     "escalated": 0.064,
+     "engineer_resolved": 0.0,
+     "came_back": 0.026,
+     "mean_actions": 1.59,
+     "mean_minutes": 25.0
+    },
+    "week 2": {
+     "n": 269,
+     "chip_top1": 0.532,
+     "chip_top3": 0.922,
+     "fast_path": 0.141,
+     "fast_path_top1": 0.816,
+     "first_action_real": 0.454,
+     "recorded_fixed": 0.918,
+     "real_fixed": 0.851,
+     "false_credit": 0.067,
+     "escalated": 0.082,
+     "engineer_resolved": 0.0,
+     "came_back": 0.056,
+     "mean_actions": 1.7,
+     "mean_minutes": 24.5
+    },
+    "week 3": {
+     "n": 280,
+     "chip_top1": 0.618,
+     "chip_top3": 0.904,
+     "fast_path": 0.214,
+     "fast_path_top1": 0.817,
+     "first_action_real": 0.575,
+     "recorded_fixed": 0.921,
+     "real_fixed": 0.85,
+     "false_credit": 0.071,
+     "escalated": 0.079,
+     "engineer_resolved": 0.0,
+     "came_back": 0.05,
+     "mean_actions": 1.54,
+     "mean_minutes": 23.7
+    },
+    "week 4": {
+     "n": 260,
+     "chip_top1": 0.619,
+     "chip_top3": 0.923,
+     "fast_path": 0.173,
+     "fast_path_top1": 0.8,
+     "first_action_real": 0.546,
+     "recorded_fixed": 0.935,
+     "real_fixed": 0.885,
+     "false_credit": 0.05,
+     "escalated": 0.065,
+     "engineer_resolved": 0.0,
+     "came_back": 0.015,
+     "mean_actions": 1.64,
+     "mean_minutes": 29.5
+    }
+   },
+   "new_code": {
+    "n": 6,
+    "chip_top1": 0.167,
+    "chip_top3": 0.333,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.333,
+    "recorded_fixed": 0.833,
+    "real_fixed": 0.5,
+    "false_credit": 0.333,
+    "escalated": 0.167,
+    "engineer_resolved": 0.0,
+    "came_back": 0.0,
+    "mean_actions": 1.83,
+    "mean_minutes": 41.1
+   },
+   "new_code_by_week": {
+    "week 3": {
+     "n": 1,
+     "chip_top1": 0.0,
+     "chip_top3": 0.0,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 1.0,
+     "real_fixed": 0.0,
+     "false_credit": 1.0,
+     "escalated": 0.0,
+     "engineer_resolved": 0.0,
+     "came_back": 0.0,
+     "mean_actions": 1,
+     "mean_minutes": 16.1
+    },
+    "week 4": {
+     "n": 5,
+     "chip_top1": 0.2,
+     "chip_top3": 0.4,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.4,
+     "recorded_fixed": 0.8,
+     "real_fixed": 0.6,
+     "false_credit": 0.2,
+     "escalated": 0.2,
+     "engineer_resolved": 0.0,
+     "came_back": 0.0,
+     "mean_actions": 2,
+     "mean_minutes": 46.1
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6338582677165354,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6346153846153846,
+      "live": 0.6025641025641025
+     },
+     "cases": {
+      "train": 932,
+      "val": 200,
+      "test": 200
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.628482972136223,
+      "live": 0.541795665634675
+     },
+     "cases": {
+      "train": 1121,
+      "val": 240,
+      "test": 240
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6142506142506142,
+      "live": 0.5651105651105651
+     },
+     "cases": {
+      "train": 1317,
+      "val": 282,
+      "test": 282
+     }
+    }
+   ]
+  },
+  "stress_on": {
+   "world": "realistic, p_new_code=0.15",
+   "seed": 1,
+   "overall": {
+    "n": 1075,
+    "chip_top1": 0.589,
+    "chip_top3": 0.927,
+    "fast_path": 0.175,
+    "fast_path_top1": 0.798,
+    "first_action_real": 0.535,
+    "recorded_fixed": 0.944,
+    "real_fixed": 0.883,
+    "false_credit": 0.061,
+    "escalated": 0.056,
+    "engineer_resolved": 0.04,
+    "came_back": 0.043,
+    "mean_actions": 1.62,
+    "mean_minutes": 28.4
+   },
+   "by_week": {
+    "week 1": {
+     "n": 266,
+     "chip_top1": 0.617,
+     "chip_top3": 0.94,
+     "fast_path": 0.323,
+     "fast_path_top1": 0.802,
+     "first_action_real": 0.568,
+     "recorded_fixed": 0.959,
+     "real_fixed": 0.917,
+     "false_credit": 0.041,
+     "escalated": 0.041,
+     "engineer_resolved": 0.038,
+     "came_back": 0.034,
+     "mean_actions": 1.58,
+     "mean_minutes": 27.3
+    },
+    "week 2": {
+     "n": 304,
+     "chip_top1": 0.602,
+     "chip_top3": 0.921,
+     "fast_path": 0.125,
+     "fast_path_top1": 0.789,
+     "first_action_real": 0.52,
+     "recorded_fixed": 0.931,
+     "real_fixed": 0.862,
+     "false_credit": 0.069,
+     "escalated": 0.069,
+     "engineer_resolved": 0.053,
+     "came_back": 0.059,
+     "mean_actions": 1.63,
+     "mean_minutes": 28.1
+    },
+    "week 3": {
+     "n": 251,
+     "chip_top1": 0.594,
+     "chip_top3": 0.948,
+     "fast_path": 0.159,
+     "fast_path_top1": 0.825,
+     "first_action_real": 0.57,
+     "recorded_fixed": 0.968,
+     "real_fixed": 0.912,
+     "false_credit": 0.056,
+     "escalated": 0.032,
+     "engineer_resolved": 0.016,
+     "came_back": 0.048,
+     "mean_actions": 1.59,
+     "mean_minutes": 27.1
+    },
+    "week 4": {
+     "n": 254,
+     "chip_top1": 0.539,
+     "chip_top3": 0.898,
+     "fast_path": 0.094,
+     "fast_path_top1": 0.75,
+     "first_action_real": 0.484,
+     "recorded_fixed": 0.921,
+     "real_fixed": 0.843,
+     "false_credit": 0.079,
+     "escalated": 0.079,
+     "engineer_resolved": 0.051,
+     "came_back": 0.028,
+     "mean_actions": 1.66,
+     "mean_minutes": 31.0
+    }
+   },
+   "new_code": {
+    "n": 34,
+    "chip_top1": 0.206,
+    "chip_top3": 0.588,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.324,
+    "recorded_fixed": 0.824,
+    "real_fixed": 0.647,
+    "false_credit": 0.176,
+    "escalated": 0.176,
+    "engineer_resolved": 0.118,
+    "came_back": 0.029,
+    "mean_actions": 1.79,
+    "mean_minutes": 45.7
+   },
+   "new_code_by_week": {
+    "week 3": {
+     "n": 4,
+     "chip_top1": 0.25,
+     "chip_top3": 0.25,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.25,
+     "recorded_fixed": 0.5,
+     "real_fixed": 0.5,
+     "false_credit": 0.0,
+     "escalated": 0.5,
+     "engineer_resolved": 0.25,
+     "came_back": 0.0,
+     "mean_actions": 2.5,
+     "mean_minutes": 55.8
+    },
+    "week 4": {
+     "n": 30,
+     "chip_top1": 0.2,
+     "chip_top3": 0.633,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.333,
+     "recorded_fixed": 0.867,
+     "real_fixed": 0.667,
+     "false_credit": 0.2,
+     "escalated": 0.133,
+     "engineer_resolved": 0.1,
+     "came_back": 0.033,
+     "mean_actions": 1.7,
+     "mean_minutes": 44.4
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6390728476821192,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6358208955223881,
+      "live": 0.5880597014925373
+     },
+     "cases": {
+      "train": 955,
+      "val": 205,
+      "test": 205
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5434782608695652,
+      "live": 0.4855072463768116
+     },
+     "cases": {
+      "train": 1168,
+      "val": 251,
+      "test": 250
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.5611814345991561,
+      "live": 0.5358649789029536
+     },
+     "cases": {
+      "train": 1344,
+      "val": 288,
+      "test": 288
+     }
+    }
+   ]
+  },
+  "stress_off": {
+   "world": "realistic, p_new_code=0.15, p_engineer_resolves=0.0",
+   "seed": 1,
+   "overall": {
+    "n": 1082,
+    "chip_top1": 0.594,
+    "chip_top3": 0.913,
+    "fast_path": 0.16,
+    "fast_path_top1": 0.832,
+    "first_action_real": 0.538,
+    "recorded_fixed": 0.926,
+    "real_fixed": 0.864,
+    "false_credit": 0.062,
+    "escalated": 0.074,
+    "engineer_resolved": 0.0,
+    "came_back": 0.037,
+    "mean_actions": 1.62,
+    "mean_minutes": 25.5
+   },
+   "by_week": {
+    "week 1": {
+     "n": 233,
+     "chip_top1": 0.631,
+     "chip_top3": 0.931,
+     "fast_path": 0.142,
+     "fast_path_top1": 0.909,
+     "first_action_real": 0.588,
+     "recorded_fixed": 0.936,
+     "real_fixed": 0.91,
+     "false_credit": 0.026,
+     "escalated": 0.064,
+     "engineer_resolved": 0.0,
+     "came_back": 0.026,
+     "mean_actions": 1.59,
+     "mean_minutes": 25.0
+    },
+    "week 2": {
+     "n": 269,
+     "chip_top1": 0.532,
+     "chip_top3": 0.922,
+     "fast_path": 0.141,
+     "fast_path_top1": 0.816,
+     "first_action_real": 0.454,
+     "recorded_fixed": 0.918,
+     "real_fixed": 0.851,
+     "false_credit": 0.067,
+     "escalated": 0.082,
+     "engineer_resolved": 0.0,
+     "came_back": 0.056,
+     "mean_actions": 1.7,
+     "mean_minutes": 24.5
+    },
+    "week 3": {
+     "n": 280,
+     "chip_top1": 0.604,
+     "chip_top3": 0.907,
+     "fast_path": 0.207,
+     "fast_path_top1": 0.81,
+     "first_action_real": 0.561,
+     "recorded_fixed": 0.929,
+     "real_fixed": 0.854,
+     "false_credit": 0.075,
+     "escalated": 0.071,
+     "engineer_resolved": 0.0,
+     "came_back": 0.05,
+     "mean_actions": 1.56,
+     "mean_minutes": 24.6
+    },
+    "week 4": {
+     "n": 300,
+     "chip_top1": 0.613,
+     "chip_top3": 0.897,
+     "fast_path": 0.147,
+     "fast_path_top1": 0.818,
+     "first_action_real": 0.553,
+     "recorded_fixed": 0.923,
+     "real_fixed": 0.85,
+     "false_credit": 0.073,
+     "escalated": 0.077,
+     "engineer_resolved": 0.0,
+     "came_back": 0.017,
+     "mean_actions": 1.61,
+     "mean_minutes": 27.7
+    }
+   },
+   "new_code": {
+    "n": 43,
+    "chip_top1": 0.326,
+    "chip_top3": 0.488,
+    "fast_path": 0.0,
+    "fast_path_top1": null,
+    "first_action_real": 0.349,
+    "recorded_fixed": 0.767,
+    "real_fixed": 0.628,
+    "false_credit": 0.14,
+    "escalated": 0.233,
+    "engineer_resolved": 0.0,
+    "came_back": 0.023,
+    "mean_actions": 2,
+    "mean_minutes": 46.8
+   },
+   "new_code_by_week": {
+    "week 3": {
+     "n": 2,
+     "chip_top1": 0.0,
+     "chip_top3": 0.0,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.0,
+     "recorded_fixed": 1.0,
+     "real_fixed": 0.5,
+     "false_credit": 0.5,
+     "escalated": 0.0,
+     "engineer_resolved": 0.0,
+     "came_back": 0.0,
+     "mean_actions": 2,
+     "mean_minutes": 37.9
+    },
+    "week 4": {
+     "n": 41,
+     "chip_top1": 0.341,
+     "chip_top3": 0.512,
+     "fast_path": 0.0,
+     "fast_path_top1": null,
+     "first_action_real": 0.366,
+     "recorded_fixed": 0.756,
+     "real_fixed": 0.634,
+     "false_credit": 0.122,
+     "escalated": 0.244,
+     "engineer_resolved": 0.0,
+     "came_back": 0.024,
+     "mean_actions": 2,
+     "mean_minutes": 47.3
+    }
+   },
+   "retrains": [
+    {
+     "day": -1,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6338582677165354,
+      "live": null
+     },
+     "cases": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+     }
+    },
+    {
+     "day": 7,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6346153846153846,
+      "live": 0.6025641025641025
+     },
+     "cases": {
+      "train": 932,
+      "val": 200,
+      "test": 200
+     }
+    },
+    {
+     "day": 14,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.628482972136223,
+      "live": 0.541795665634675
+     },
+     "cases": {
+      "train": 1121,
+      "val": 240,
+      "test": 240
+     }
+    },
+    {
+     "day": 21,
+     "promoted": true,
+     "val_top1": {
+      "new": 0.6142506142506142,
+      "live": 0.5651105651105651
+     },
+     "cases": {
+      "train": 1317,
+      "val": 282,
+      "test": 282
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8042.03it/s]
+CLOSED-LOOP SIMULATION  (SYNTHETIC world from chip.world; not real failures)
+28 days from 2026-12-01, world 'realistic', seed 1, bench local
+
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+all             1125        60%       22%        79%          85%           6%        8%        5%    1.61
+week 1           262        60%       25%        77%          85%           5%       10%        5%    1.61
+week 2           351        64%       12%        86%          85%           8%        8%        7%    1.57
+week 3           268        55%       19%        76%          85%           6%        9%        5%    1.62
+week 4           244        60%       37%        79%          87%           5%        8%        2%    1.64
+
+by segment
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+batch             39        82%        3%         0%          90%           8%        3%        8%    1.46
+new_firmware     134        52%       26%        66%          81%           4%       15%        2%    1.72
+new_code          13         0%        0%          -          54%          23%       23%        8%    2.38
+return            55        47%       16%        44%          74%          20%        6%       14%    1.53
+second_fault      58        64%       26%        87%          90%           2%        9%        2%    1.55
+intermittent      61        48%       21%        69%          61%          38%        2%       26%     1.3
+log_v2           301        57%       23%        75%          83%           6%       11%        4%    1.65
+truncated         49        39%        8%        75%          84%           6%       10%        6%    1.92
+
+batch by week
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+week 2            37        86%        3%         0%          92%           8%        0%        8%    1.41
+week 3             2         0%        0%          -          50%           0%       50%        0%     2.5
+
+new_firmware by week
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+week 3            61        46%       25%        60%          77%           2%       21%        2%    1.89
+week 4            73        57%       27%        70%          85%           6%       10%        1%    1.58
+
+new_code by week
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+week 3             1         0%        0%          -         100%           0%        0%        0%       2
+week 4            12         0%        0%          -          50%          25%       25%        8%    2.42
+
+retrains (validation top-1 of the heads: new vs live)
+  after day  -1: new 0.626 live none -> promoted
+  after day   7: new 0.635 live 0.517 -> promoted
+  after day  14: new 0.634 live 0.605 -> promoted
+  after day  21: new 0.691 live 0.606 -> promoted
+
+CHIP top-1 = CHIP's first suggestion was the true fix.  really fixed = the unit is really fixed, not only recorded as fixed.  false credit = recorded fixed, but it was not.
+

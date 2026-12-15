@@ -9,6 +9,7 @@
     chip demo             walk fresh synthetic failures through the full loop
     chip export           write a case store as cases.tsv / cases.parquet for Hadoop and Spark
     chip scale-demo       run Job B on Spark and show it ranks like the single-node path
+    chip simulate         closed-loop simulation in a realistic world, in-process or against a URL
 """
 from __future__ import annotations
 
@@ -157,6 +158,39 @@ def cmd_scale_demo(args) -> None:
         raise SystemExit("chip: the Spark path did not reproduce the single-node ranking")
 
 
+def cmd_simulate(args) -> None:
+    import os
+    from pathlib import Path
+
+    from dataclasses import replace
+
+    from .simulate import format_report, run_http, run_local, world_config
+    world = world_config(args.world)
+    if args.engineer_resolves is not None:
+        world = replace(world, p_engineer_resolves=args.engineer_resolves)
+    if args.url:
+        report = run_http(args.url, args.api_key or os.environ.get("CHIP_API_KEY", ""), world, args.days,
+                          args.per_day, args.seed)
+        print(format_report(report))
+        out = Path(args.report or "sim_report_http.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=1), encoding="utf-8")
+        print(f"\n[simulate] full report with every case: {out}")
+        return
+    else:
+        if not args.data_dir:
+            raise ValueError("give --data-dir (a new, empty directory) for an in-process run, or --url")
+        kw = {"data_dir": Path(args.data_dir)}
+        if args.encoder:
+            kw["encoder_backend"] = args.encoder
+        settings = Settings(**kw)
+        report = run_local(settings, world, args.days, args.history_days, args.per_day,
+                           args.retrain_every or None, args.epochs, args.seed)
+        out = settings.data_dir / "sim_report.json"
+    print(format_report(report))
+    print(f"\n[simulate] full report with every case: {out}")
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="chip", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -185,6 +219,22 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(fn=cmd_export)
     p = sub.add_parser("scale-demo"); p.add_argument("--workers", type=int, default=4)
     p.add_argument("--cases", type=int, default=3); p.set_defaults(fn=cmd_scale_demo)
+    p = sub.add_parser("simulate", help="closed-loop simulation (synthetic world)")
+    p.add_argument("--data-dir", help="new, empty directory for the simulated store and models (in-process run)")
+    p.add_argument("--url", help="drive a running chip serve instead, e.g. https://<app>.azurecontainerapps.io")
+    p.add_argument("--api-key", default="", help="for --url; default: CHIP_API_KEY")
+    p.add_argument("--world", choices=["realistic", "simple"], default="realistic")
+    p.add_argument("--days", type=int, default=28)
+    p.add_argument("--history-days", type=int, default=30, help="days of cases worked without CHIP first")
+    p.add_argument("--per-day", type=float, default=40, help="failures per weekday")
+    p.add_argument("--retrain-every", type=int, default=7, help="days between retrains; 0 turns it off")
+    p.add_argument("--epochs", type=int, default=60)
+    p.add_argument("--encoder", choices=["local", "hash", "openai"], help="default: CHIP_ENCODER")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--engineer-resolves", type=float, default=None, metavar="P",
+                   help="share of escalated cases an engineer later resolves (default: the world's; 0 = never)")
+    p.add_argument("--report", help="where --url runs write their JSON report")
+    p.set_defaults(fn=cmd_simulate)
     args = ap.parse_args(argv)
     try:
         args.fn(args)

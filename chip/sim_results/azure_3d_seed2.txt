@@ -1,0 +1,24 @@
+[simulate] day 1/3: 43 cases (30 s)
+[simulate] day 2/3: 48 cases (67 s)
+[simulate] day 3/3: 36 cases (93 s)
+CLOSED-LOOP SIMULATION  (SYNTHETIC world from chip.world; not real failures)
+3 days from server clock, world 'realistic', seed 2, bench https://chip-app.whitedune-25078b0e.canadacentral.azurecontainerapps.io
+
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+all              127        65%       25%        84%          90%           3%        7%        0%    1.57
+week 1           127        65%       25%        84%          90%           3%        7%        0%    1.57
+
+by segment
+               cases CHIP top-1 fast path fast top-1 really fixed false credit escalated came back actions
+second_fault       3        33%       67%        50%         100%           0%        0%        0%    1.33
+intermittent       8        75%       25%       100%          88%          12%        0%        0%    1.38
+truncated          5        40%        0%          -          80%           0%       20%        0%       2
+
+REST latency (seconds)
+  /v1/cases      n=127   p50 0.087  p95 0.146  max 0.305
+  /v1/triage     n=127   p50 0.289  p95 0.383  max 0.648
+  /v1/outcome    n=200   p50 0.118  p95 0.431  max 0.54
+  /v1/escalate   n=9     p50 0.089  p95 0.195  max 0.195
+
+CHIP top-1 = CHIP's first suggestion was the true fix.  really fixed = the unit is really fixed, not only recorded as fixed.  false credit = recorded fixed, but it was not.
+

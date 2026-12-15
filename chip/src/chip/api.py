@@ -9,6 +9,7 @@
     POST /v1/triage           {"case_id"}                           -> ranked actions for the panel
     POST /v1/outcome          {"case_id", "action_id", "outcome"}   -> row written, next ranking
     POST /v1/escalate         {"case_id"}                           -> ticket draft (not sent)
+    POST /v1/resolve          {"case_id", "action_id"}              -> an engineer's fix for an escalated case
     GET  /health
 """
 from __future__ import annotations
@@ -64,6 +65,13 @@ class OutcomeIn(BaseModel):
     time_min: float | None = None
     parts: str | None = None
     retest_result: str | None = None
+
+
+class ResolveIn(BaseModel):
+    case_id: str
+    action_id: str
+    time_min: float | None = None
+    parts: str | None = None
 
 
 def _guard(fn):
@@ -184,6 +192,10 @@ def create_app(rt: Runtime, mcp: bool = True) -> FastAPI:
     @app.post("/v1/escalate")
     def escalate(body: CaseRef):
         return _guard(lambda: rt.orchestrator.escalate(body.case_id))
+
+    @app.post("/v1/resolve")
+    def resolve(body: ResolveIn):
+        return _guard(lambda: rt.orchestrator.resolve_escalation(**body.model_dump()))
 
     if mcp_app is not None:
         app.mount("/mcp", mcp_app)

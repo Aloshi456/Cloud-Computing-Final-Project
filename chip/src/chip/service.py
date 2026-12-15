@@ -235,5 +235,15 @@ class ClmService(Ranker):
         return state
 
     def refresh_case(self, case_id: str) -> None:
-        """Add a newly closed case to the retrieval index (the heads retrain on a schedule)."""
-        self.add_cases([self.store.get_case(case_id)])
+        """Add a newly closed case to the retrieval index (the heads retrain on a schedule).
+
+        A case already in the index (an escalated case an engineer has since resolved) keeps
+        its vector, which depends only on the initial state, and gets its fix and attempts updated."""
+        case = self.store.get_case(case_id)
+        with self._lock:
+            if case_id in self.case_ids:
+                m = self.case_meta[self.case_ids.index(case_id)]
+                m["fix"] = fix_of(case)
+                m["attempted"] = {a["action_id"]: a["outcome"] for a in case.get("attempts") or []}
+                return
+        self.add_cases([case])
